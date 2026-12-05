@@ -1,25 +1,25 @@
 /**
- * CDE 组件的**最后一层覆盖**（2026-10-17）。
+ * **Final override layer** for CDE components (2026-10-17).
  *
- * 四张真机图里，窗口不是靠“圆角 + 阴影”分层，而是靠两条硬边：
- * 外面一条棕线、里面一条奶油亮线；按键是青绿面上的一道 1px 凸起，
- * 按下去就把亮暗对调。这种关系跨越菜单、侧栏、面板、状态栏和对话框，
- * 变量本身说不清“哪一条边压在哪一个元素上”，因此集中在这个最后加载的文件。
+ * In the four device screenshots, windows are not layered by "rounded corners + shadows" but by two hard edges:
+ * an outer brown line and an inner cream highlight line; buttons are a 1px bevel on the teal face,
+ * and pressing swaps light and dark. This relationship spans menus, sidebars, panels, status bars, and dialogs;
+ * the variables alone cannot express "which edge sits on which element", so it is centralized in this last-loaded file.
  *
- * ⚠️ **必须排在 `main.tsx` 的最后一批样式之后**：`theme/extras.css` 虽然也叫
- * “变量表达不了的事”，但它经 `theme.css` 在 `app.css` / `dock.css` / `bars.css`
- * **之前**加载；这里若也放在那里，`dock.css` 后写的栏头颜色会把它盖回去。
+ * ⚠️ **Must load after the last batch of `main.tsx` styles**: although `theme/extras.css` is also called
+ * "things variables cannot express", it loads via `theme.css` **before** `app.css` / `dock.css` / `bars.css`;
+ * if placed there, the later column-header colors from `dock.css` would override it.
  *
- * 全部选择器带 `[data-ui-style="cde"]`；其他七档不会命中。
+ * All selectors carry `[data-ui-style="cde"]`; the other seven variants will not match.
  */
 
 /*
- * 点阵字体随这份主题包分发。运行时使用由同一份 TTF 无损转成的 WOFF2：
- * 中文与西文来自同一套 16×16 字模，并带 EBDT/EBLC 1-bit strike。
- * WOFF2 只改变传输容器，不改变字模；体积从 2.1 MB 降到约 653 KB，
- * 冷启动时主题 CSS 的内联与 WebView 解析都显著缩短。
- * 许可证是 GPL-2.0 with font embedding exception，完整版权与例外正文
- * 放在 `assets/fonts/`，与两种字体容器同目录。TTF 保留为可编辑源文件。
+ * The bitmap font ships with this theme package. At runtime it uses a WOFF2 losslessly converted from the same TTF:
+ * CJK and Latin come from the same 16×16 glyph set, with an EBDT/EBLC 1-bit strike.
+ * WOFF2 only changes the transport container, not the glyphs; size drops from 2.1 MB to about 653 KB,
+ * significantly shortening theme CSS inlining and WebView parsing on cold start.
+ * License is GPL-2.0 with font embedding exception; full copyright and exception text
+ * are in `assets/fonts/`, in the same directory as both font containers. The TTF is kept as the editable source.
  */
 @font-face {
   font-family: "Nota WenQuanYi Bitmap Song";
@@ -38,9 +38,9 @@
 }
 
 /*
- * 菜单专用：优先使用系统安装的原版文泉驿点阵宋，只接管 CJK 字形。
- * 西文快捷键与数字继续落到随主题分发的适配版，避免原版西文的基线和轮廓问题。
- * 原版不随包分发；系统没有时整族回退到适配版。
+ * Menu-only: prefer the system-installed original WenQuanYi Bitmap Song, taking over CJK glyphs only.
+ * Latin shortcuts and digits continue to use the bundled adapted version, avoiding baseline and outline issues in the original Latin.
+ * The original is not bundled; if absent from the system, the whole family falls back to the adapted version.
  */
 @font-face {
   font-family: "Nota WenQuanYi Menu Original";
@@ -55,36 +55,36 @@
     U+20000-2FA1F;
 }
 
-/* 窗口最外框。右下角的深蓝灰属于真机画布，外框本身仍是棕 + 奶油两道。 */
+/* Outermost window frame. The dark blue-gray at the bottom-right belongs to the device canvas; the frame itself is still brown + cream. */
 [data-ui-style="cde"] .app {
   border: 1px solid var(--frame-dark);
   box-shadow: inset 1px 1px 0 var(--frame-light);
-  /* WebKitGTK 实际会忽略这两条，真正生效的是 EBDT 字模；保留它们是为了
-     在支持字体平滑开关的 Windows WebView2 上别把 1-bit 边缘再洗成灰阶。 */
+  /* WebKitGTK actually ignores these two; the EBDT glyphs take effect. They are kept to
+     avoid washing 1-bit edges back to grayscale on Windows WebView2, which supports font smoothing toggles. */
   -webkit-font-smoothing: none;
   font-smooth: never;
-  /* 点阵字体只有 400/700 两档；禁止 WebKit 把 600 之类的字重“合成加粗”。 */
+  /* The bitmap font has only 400/700 weights; prevent WebKit from "synthesizing bold" for weights like 600. */
   font-synthesis: none;
 }
 
 /*
- * 界面字重统一压到 Regular。
+ * Unify UI font weight to Regular.
  *
- * 这份字库只有一套 Medium 点阵字形。显式写了 600/700 的标题、卡片标题和
- * 按钮若继续请求粗体，浏览器会合成加粗，结果就是用户截图里的“中文发粗、
- * 西文字宽忽宽忽窄”。CDE 的位图界面没有现代字重层级，统一 400 才接近原机。
+ * This font has only one Medium bitmap glyph set. If headings, card titles, and
+ * buttons explicitly set to 600/700 keep requesting bold, the browser synthesizes bold, producing the user-reported
+ * "CJK looks bold, Latin width fluctuates". CDE's bitmap UI has no modern weight hierarchy; uniform 400 is closer to the original.
  */
 [data-ui-style="cde"] .app *:not(.ProseMirror, .ProseMirror *) {
   font-weight: 400;
 }
 
-/* ── CDE 图标集 ────────────────────────────────────────────────────────
+/* ── CDE icon set ────────────────────────────────────────────────────────
  *
- * 主题只声明“图标 ID → 图片地址”，`Icon` 自己把逻辑名拼成
- * `--icon-<逻辑名>`。这条约束不绑定文件夹名，用户可以把资源放在风格目录下的
- * 任意相对位置，甚至让多个风格共享同一棵 assets 目录。
+ * The theme only declares "icon ID → image URL"; `Icon` itself concatenates the logical name into
+ * `--icon-<逻辑名>`. This constraint is not tied to folder names; users can place assets at
+ * any relative location under the style directory, or even share one assets tree across multiple styles.
  *
- * 这份主题包的自绘图标全部是 16 格、整数坐标、硬边，不复制第三方图标。
+ * All self-drawn icons in this theme package are 16-grid, integer-coordinate, hard-edged; no third-party icons are copied.
  */
 [data-ui-style="cde"] {
   --dialog-close-size: 28px;
@@ -120,7 +120,7 @@
   --nota-source-code-icon: url("./assets/icons/source-code.svg");
 }
 
-/* 顶栏：桃色硬帽、连续青绿菜单带，底缘按真机压“暗青 → 桃色 → 画布”。 */
+/* Top bar: peach hard cap, continuous teal menu band, bottom edge layered per device as "dark teal → peach → canvas". */
 [data-ui-style="cde"] .toolbar {
   height: 30px;
   padding: 0;
@@ -138,7 +138,7 @@
   box-shadow: none;
 }
 
-/* Motif 的菜单栏条目占满整条 bar；弹层从 bar 的底边开始，而不是从文字盒开始。 */
+/* Motif menu bar items fill the entire bar; popups start from the bar's bottom edge, not the text box. */
 [data-ui-style="cde"] .menu-root {
   height: 100%;
 }
@@ -171,16 +171,16 @@
 }
 
 /*
- * 弹层按 Motif `XmRowColumn` 的 pulldown 默认几何收口：
+ * Popups follow Motif `XmRowColumn` pulldown default geometry:
  *
- * - `RowColumn.c`：pulldown / popup 的 `XmNmarginWidth`、`XmNmarginHeight`
- *   缺省都是 **0**（只有普通 RowColumn 才补 3）；
- * - `LabelG.c`：菜单标签 `marginWidth` / `marginHeight` 缺省都是 **2**；
- * - 外框与条目斜面由 `XmPrimitive` 的 1px shadow 负责，没有外投影。
+ * - `RowColumn.c`: pulldown / popup `XmNmarginWidth`, `XmNmarginHeight`
+ *   default to **0** (only regular RowColumn adds 3);
+ * - `LabelG.c`: menu label `marginWidth` / `marginHeight` default to **2**;
+ * - frame and item bevels are handled by `XmPrimitive`'s 1px shadow, with no outer drop shadow.
  *
- * 所以这里不能保留现代菜单那圈 5px 内边距、224px 最小宽度和奶油色外投影。
- * `width: max-content` 让每栏按自己的最长标签＋Motif 的 15px accelerator pad
- * 自然定宽；同一父栏里的条目仍由 flex 拉成等宽。
+ * So do not keep the modern menu's 5px inner padding, 224px min-width, or cream outer shadow.
+ * `width: max-content` lets each column size naturally to its longest label + Motif's 15px accelerator pad;
+ * items in the same parent column are still stretched equal-width by flex.
  */
 [data-ui-style="cde"] :is(.menu-popup, .menu-sub, .context-menu, .context-sub) {
   min-width: 0;
@@ -227,7 +227,7 @@
   box-shadow: var(--bevel-sunken);
 }
 
-/* Motif 不预留现代菜单那个空白图标列。只有真的勾选时才画出标记。 */
+/* Motif does not reserve the modern menu's blank icon column. The marker is drawn only when actually checked. */
 [data-ui-style="cde"] .menu-check:empty,
 [data-ui-style="cde"] .menu-arrow:empty {
   display: none;
@@ -239,7 +239,7 @@
   color: var(--title-fg);
 }
 
-/* `LabelG.c::LABELG_ACC_PAD` 是 15px；快捷键字号与菜单正文同为 16px 点阵。 */
+/* `LabelG.c::LABELG_ACC_PAD` is 15px; shortcut font size is 16px bitmap, same as menu body. */
 [data-ui-style="cde"] .menu-accel {
   padding-left: 15px;
   color: var(--title-fg);
@@ -274,7 +274,7 @@
   box-shadow: 0 1px 0 var(--bevel-light);
 }
 
-/* 格式栏：图标键凸起，当前标记持续凹下，不随鼠标移开复原。 */
+/* Format bar: icon buttons raised; current marker stays sunken and does not restore on mouse leave. */
 [data-ui-style="cde"] .format-bar {
   padding: 4px 6px;
   border-top: 1px solid var(--bevel-light);
@@ -323,7 +323,7 @@
   box-shadow: var(--bevel);
 }
 
-/* 当前页签：暖灰凹面；未选页签保持平铺文字。 */
+/* Current tab: warm gray sunken face; unselected tabs keep flat text. */
 [data-ui-style="cde"] .sidebar-tab-active,
 [data-ui-style="cde"] .dock-tab[data-active="true"] {
   border: 0;
@@ -332,7 +332,7 @@
   box-shadow: var(--bevel-sunken);
 }
 
-/* 栏头承担真机窗口标题条的角色：桃色、白点阵字、右下棕线。 */
+/* Column headers act as the device window title bar: peach, white bitmap text, brown line at bottom-right. */
 [data-ui-style="cde"] .dock-head,
 [data-ui-style="cde"] .sidebar-head {
   border-bottom: 1px solid var(--frame-dark);
@@ -351,7 +351,7 @@
   color: var(--title-fg);
 }
 
-/* 两栏与正文之间也是硬边，不用现代灰 hairline。 */
+/* Between the two columns and the body are also hard edges, not modern gray hairlines. */
 [data-ui-style="cde"] .sidebar {
   border-right: 2px solid var(--frame-dark);
   background: var(--bg-raised);
@@ -364,7 +364,7 @@
   box-shadow: inset 1px 0 0 var(--frame-light);
 }
 
-/* 输入区、下拉、搜索框：左上暗、右下亮的真正凹槽。 */
+/* Input areas, dropdowns, search boxes: true grooves with dark top-left and light bottom-right. */
 [data-ui-style="cde"] :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
   border: 0;
   border-radius: 0;
@@ -373,8 +373,8 @@
   box-shadow: var(--bevel-sunken);
 }
 
-/* 原生 select / number spinner 在 WebKitGTK 里会盖回白底圆角现代外观。
-   这里必须真正关掉 `appearance`，否则上面那条 background 声明只写在原生皮肤下面。 */
+/* Native select / number spinner in WebKitGTK reverts to white rounded modern appearance.
+   `appearance` must be truly disabled here, otherwise the background declaration above only applies under the native skin. */
 [data-ui-style="cde"] select {
   appearance: none;
   -webkit-appearance: none;
@@ -420,7 +420,7 @@
   accent-color: var(--accent);
 }
 
-/* 按钮：悬停只换面，按下才翻斜面；面保持青绿，不用现代透明底。 */
+/* Buttons: hover only changes face; press flips the bevel; face stays teal, no modern transparent background. */
 [data-ui-style="cde"] .btn:not(.toolbar-dock-toggle) {
   border: 0;
   background: var(--btn-bg);
@@ -439,7 +439,7 @@
   box-shadow: var(--bevel-sunken);
 }
 
-/* 状态栏：短而硬的凸起横带；小开关开着时持续凹下。 */
+/* Status bar: short, hard raised horizontal band; small toggles stay sunken while on. */
 [data-ui-style="cde"] .statusbar {
   border-top: 1px solid var(--bevel-dark);
   background: var(--bg-subtle);
@@ -476,46 +476,46 @@
   box-shadow: var(--bevel-sunken);
 }
 
-/* ── 从内置样式表迁出的 CDE 专用能力 ────────────────────────────────
- * 这些规则只在安装并启用外部 CDE 界面主题时由用户样式注入，不进入 Nota 二进制。
+/* ── CDE-specific capabilities migrated from the built-in stylesheet ────────────────
+ * These rules are injected via user styles only when an external CDE UI theme is installed and enabled; they do not enter the Nota binary.
  */
 [data-ui-style="cde"] {
   --radius-sm: 0;
   --radius: 0;
   --radius-lg: 0;
-  /* ⚠️ 这份 WQY 点阵字体的原生网格是 16px。让它跟随 20/21px 之类的界面字号，
-     WebKit 会把字形轮廓缩放并重新抗锯齿，西文尤其会变成普通细字。
-     其他风格仍完整服从 --ui-font-size；CDE 固定在原生网格，缩放交给界面缩放。 */
+  /* ⚠️ This WQY bitmap font's native grid is 16px. Letting it follow UI font sizes like 20/21px
+     causes WebKit to scale glyph outlines and re-antialias, especially making Latin look like ordinary thin text.
+     Other styles still fully obey --ui-font-size; CDE is fixed to the native grid, with scaling handled by UI zoom. */
   --ui-font-size: 16px !important;
-  /* ⚠️ 字体也是"长相"的一部分：CDE 那个年代是 **Helvetica**（X11 上退到
-     Nimbus Sans）。这里照样保留 CJK 兜底——中文不能因此变成豆腐块。 */
-  /* ⚠️ 2026-10-17：界面与正文共用完整的 WenQuanYi Bitmap Song 16px TTF。
-     它同时带正确的点阵中文与西文，不再靠 unicode-range 把西文推给 Noto。 */
+  /* ⚠️ Font is part of the "look": CDE's era was **Helvetica** (falling back to
+     Nimbus Sans on X11). CJK fallback is still kept here—Chinese must not become tofu boxes. */
+  /* ⚠️ 2026-10-17: UI and body share the full WenQuanYi Bitmap Song 16px TTF.
+     It includes correct bitmap CJK and Latin; no longer pushing Latin to Noto via unicode-range. */
   --font-ui: "Nota WenQuanYi Bitmap Song", "Noto Sans", "Noto Sans CJK SC",
     "DejaVu Sans", "WenQuanYi Bitmap Song 16px", sans-serif;
-  /* ⚠️ **2026-10-17 晚：2× 那版撤了**——用户目检：「放大之后字体变得大了很多，
-     已经超出那个框框的范围了」。整档放大不是要的东西；字号与控件回到 1×。 */
+  /* ⚠️ **Late 2026-10-17: the 2× version was reverted**—user visual check: "after zooming, the font got much bigger,
+     already beyond that box's range". Whole-variant zoom is not what was wanted; font size and controls return to 1×. */
   --control-height: 28px;
   --toolbar-height: 30px;
   --spacing: 6px;
   --btn-font-weight: 400;
-  /* 凸起斜面：左上亮、右下暗。⚠️ 这两条颜色**写死在变量值里**是有意的——
-     它描述的是"斜面"这件形状，不是主题色；换明暗那两档时斜面照旧。 */
-  /* ⚠️ **1px**（2026-10-17 把真机按钮放大 6 倍数的）：Motif 的斜面是**一条**亮线
-     顶在左上、**一条**暗线压右下，中间就是面——**没有**外圈黑边。之前那版 2px 是
-     我按"粗粝"想当然，放大看真机并不是那样：2px 会变成"两圈描边"，反而不像。 */
+  /* Raised bevel: light top-left, dark bottom-right. ⚠️ These two colors **hardcoded in variable values** is intentional—
+     it describes the "bevel" shape, not theme colors; the bevel stays the same when switching light/dark variants. */
+  /* ⚠️ **1px** (from magnifying device buttons 6× on 2026-10-17): Motif's bevel is **one** light line
+     on top-left, **one** dark line on bottom-right, with the face in between—**no** outer black border. The previous 2px was
+     my assumption of "roughness"; magnified device shows otherwise: 2px becomes "two outline rings", which looks less accurate. */
   --bevel:
     inset 1px 1px 0 var(--bevel-light), inset -1px -1px 0 var(--bevel-dark);
-  /* ⚠️ **按下/开着那一档：把两个颜色对调**（左上变暗、右下变亮）＝凹下去。
-     用户 2026-10-16 的原话：「如果按钮按下去会有显示的变化（那种 90 年代电脑 UI
-     自带的粗粝简单的 3D），从突起到凹陷，**是持续的**而不是我鼠标一走就没了」
-     ——所以它不只挂在 `:active`（鼠标按住那一瞬间）上，还挂在**"这一颗现在是开着的"**
-     那几个标记上（`.btn-on` / `data-on` / `aria-pressed`）。裁在 `app.css` 的 `.btn` 那一族。 */
+  /* ⚠️ **Pressed/on variant: swap the two colors** (top-left dark, bottom-right light) = sunken.
+     User's exact words on 2026-10-16: "if pressing a button shows a change (that rough simple 3D
+     from 90s computer UIs), from raised to sunken, **it persists** rather than disappearing when my mouse leaves"
+     —so it is not only on `:active` (the moment the mouse is held), but also on **"this one is currently on"**
+     markers (`.btn-on` / `data-on` / `aria-pressed`). Scoped to the `.btn` family in `app.css`. */
   --bevel-sunken:
     inset 1px 1px 0 var(--bevel-dark), inset -1px -1px 0 var(--bevel-light);
   --toolbar-shadow: inset 0 1px 0 var(--bevel-light), inset 0 -1px 0 var(--bevel-dark);
 
-  /* 开关：34×18，滑块 14（比现代档都小一号）。行走 16px = 34 − 2 − 14 − 2。 */
+  /* Toggle: 34×18, thumb 14 (one size smaller than modern variants). Travel 16px = 34 − 2 − 14 − 2. */
   --switch-w: 34px;
   --switch-h: 18px;
   --switch-knob: 14px;
@@ -523,88 +523,88 @@
 }
 
 /*
- * CDE 只有一个经典配色。`ui_mode` 仍可能由全局外观设置写成 light 或 dark，
- * 但这套外部主题不为暗色另画一套；两个属性值命中同一组颜色。
+ * CDE has only one classic color scheme. `ui_mode` may still be written as light or dark by global appearance settings,
+ * but this external theme does not draw a separate dark version; both attribute values hit the same color set.
  */
 [data-ui-style="cde"][data-ui-mode="light"],
 [data-ui-style="cde"][data-ui-mode="dark"] {
-  /* ⚠️ **这一档的取值不是照着一份 CSS 抄的，是从用户那张 CDE 截图里逐点量出来的**
-     （2026-10-16，`magick -format "%[pixel:p{x,y}]"`）：
+  /* ⚠️ **Values in this variant are not copied from a CSS file but measured point-by-point from the user's CDE screenshot**
+     (2026-10-16, `magick -format "%[pixel:p{x,y}]"`):
 
-     | 量到的东西 | 值 | 落成 |
+     | Measured item | Value | Mapped to |
      |---|---|---|
-     | 窗口与控件的主青绿面 | `#4B92A7` | `--bg` / `--bg-raised` / `--btn-bg` |
-     | 菜单栏与按下态 | `#3F8496` | `--bg-subtle` / 菜单规则 |
-     | 3D 斜面的**亮**边 | `#ADCED7` | `--bevel-light` |
-     | 3D 斜面的**暗**边 | `#244953` | `--bevel-dark` / `--border` |
-     | 调色板里那个桃子色块 | `#EDA870` | `--accent` |
-     | 列表里被选中的那一行 | `#C6B2A8` | `--btn-bg-active` 那一族 |
-     | 输入/终端的蓝灰凹槽 | `#686F82` | `--bg-sunken` |
+     | Main teal face of windows and controls | `#4B92A7` | `--bg` / `--bg-raised` / `--btn-bg` |
+     | Menu bar and pressed state | `#3F8496` | `--bg-subtle` / menu rules |
+     | 3D bevel **light** edge | `#ADCED7` | `--bevel-light` |
+     | 3D bevel **dark** edge | `#244953` | `--bevel-dark` / `--border` |
+     | Peach swatch in palette | `#EDA870` | `--accent` |
+     | Selected row in list | `#C6B2A8` | `--btn-bg-active` family |
+     | Blue-gray groove of input/terminal | `#686F82` | `--bg-sunken` |
 
-     ⚠️ **两份参考的先后**：用户先给了那份 Firefox 主题（几个 `rgb()`，我照它写了
-     第一版），随后补了这张**默认配色**的截图并说「参考我的配色，这是默认配色」——
-     所以**以截图为准**，那份 Firefox 主题不用了。两边其实同一路：都是 CDE 那套
-     青绿＋桃色。
+     ⚠️ **Order of the two references**: the user first gave the Firefox theme (several `rgb()`, from which I wrote
+     the first version), then added this **default color scheme** screenshot and said "reference my colors, this is the default"—
+     so **the screenshot takes precedence**; the Firefox theme is no longer used. Both are actually the same lineage: CDE's
+     teal + peach.
 
-     真机里的窗口、菜单、侧栏和按钮同属青绿色体系；暖灰只作为被选中项和少数
-     输入面出现，不能铺满整个外壳。 */
+     In the device, windows, menus, sidebars, and buttons all belong to the teal system; warm gray appears only as selected items and a few
+     input faces, and must not fill the entire shell. */
   --bg: #4b92a7;
-  /* 横条（菜单栏 / 状态栏）比面略深一档：真机截图里两者**同色**，靠一条阴刻的
-     凹槽分开；我们这里没有那条槽（布局不是要抄的东西），就用一档深浅代替。 */
+  /* Horizontal bars (menu bar / status bar) are one shade darker than the face: in the device screenshot they are **the same color**,
+     separated by an engraved groove; we do not have that groove here (layout is not what we are copying), so one shade difference substitutes. */
   --bg-subtle: #3f8496;
-  /* ⚠️ **弹层与对话框也是青绿**（真机截图 86/87 就是这样）：这一格是
-     `--bg-raised` 而不是白——把它留白就成了现代对话框了。 */
+  /* ⚠️ **Popups and dialogs are also teal** (device screenshots 86/87 show this): this cell is
+     `--bg-raised` rather than white—leaving it white would make it a modern dialog. */
   --bg-raised: #4b92a7;
-  /* 文本画布那种**蓝灰**（截图 84 的编辑区，量到 `#686F82`）：给"凹下去"的面用
-     （打印预览的底、下沉区域）。⚠️ 不拿它当文档纸面——那是白纸的事。 */
+  /* The **blue-gray** of the text canvas (edit area in screenshot 84, measured `#686F82`): used for "sunken" faces
+     (print preview background, recessed areas). ⚠️ Do not use it as document paper—that is white paper's job. */
   --bg-sunken: #686f82;
-  /* 青绿窗口面使用白字，暖灰选中面单独写深色字。
-     ⚠️ 如实记一条：白字对 `#4992A7` 只有约 **3.0:1**，达不到本仓别处的 AA 门槛——
-     但这就是真机菜单带的样子（而且它用的是**点阵字**，笔画粗、实际更好认）。
-     "像 CDE"与"过 AA"在这一档上冲突，选了像。 */
+  /* Teal window faces use white text; warm gray selected faces write dark text separately.
+     ⚠️ Record honestly: white text on `#4992A7` is only about **3.0:1**, below the AA threshold used elsewhere in this repo—
+     but that is how the device menu band looks (and it uses **bitmap font**, with thick strokes, actually more legible).
+     "Looks like CDE" and "passes AA" conflict in this variant; chose looks-like. */
   --fg: #ffffff;
   --fg-muted: #e8f2f5;
   --fg-faint: #cfe3e8;
-  /* 内部细线用暗青绿（真机里那些分组框的沟）；**外框是棕色**——截图 84 左缘
-     量到 `#7D593B`，那是整块面板的边，不是普通分隔线。 */
+  /* Internal thin lines use dark teal (the grooves of group boxes in the device); **the outer frame is brown**—measured at the left edge of screenshot 84
+     as `#7D593B`, which is the edge of the whole panel, not an ordinary divider. */
   --border: #2c5f6d;
   --border-strong: #7d593b;
-  /* 真机窗口的外框是两层：内侧浅奶油、外侧棕。它只服务 CDE 的组件规则
-     （标题条、侧栏、弹层的双色边），不参与通用的 `--border`，否则文件树、
-     输入框那些普通分隔线会一起变成棕色。 */
+  /* The device window frame is two layers: inner light cream, outer brown. It serves only CDE component rules
+     (title bar, sidebar, popup two-tone edges) and does not participate in the generic `--border`, otherwise file tree,
+     input box ordinary dividers would all turn brown. */
   --frame-light: #adced7;
   --frame-dark: #244953;
   --title-fg: #ffffff;
   --btn-fg: #ffffff;
-  /* 被选中/压下的按键是暖灰面，字转深青；这是真机列表选中行与按下键的配色。 */
+  /* Selected/pressed buttons are warm gray face with dark teal text; this is the device list selected row and pressed key color scheme. */
   --btn-fg-active: #173c45;
   --accent: #eda870;
-  /* ⚠️ 桃色上写**黑字**（对比度 11:1）：CDE 的选中条就是黑字。 */
+  /* ⚠️ **Black text** on peach (contrast 11:1): CDE's selection bar is black text. */
   --accent-fg: #000000;
   --btn-bg: #4b92a7;
   --btn-bg-hover: #55a0b6;
   --btn-bg-active: #c6b2a8;
-  /* ⚠️ **没有外圈线**（真机按钮只有两条 1px 斜面，面直接贴着背景）：
-     写 transparent 而不是删掉 border，盒子高度不变。 */
+  /* ⚠️ **No outer ring** (device buttons have only two 1px bevels, face directly against background):
+     write transparent rather than removing border, so box height is unchanged. */
   --btn-border: transparent;
   --switch-off: #2f6674;
   --switch-on: #eda870;
   --switch-knob-bg: #adced7;
-  /* 斜面那两档（`--bevel` / `--bevel-sunken` 在 `shape.css` 里引）。 */
+  /* The two bevel variants (`--bevel` / `--bevel-sunken` referenced in `shape.css`). */
   --bevel-light: #adced7;
   --bevel-dark: #244953;
-  /* ⚠️ CDE 的菜单/弹层在青绿底上，悬停是**提亮**而不是加深（截图 85 里那一行
-     比周围亮）。基础那两条半透明黑在青绿上几乎看不出来。 */
+  /* ⚠️ CDE menus/popups are on teal background; hover is **lightening** rather than darkening (that row in screenshot 85
+     is brighter than surroundings). The two base semi-transparent blacks are nearly invisible on teal. */
   --bg-hover: rgb(255 255 255 / 16%);
   --bg-active: rgb(0 0 0 / 18%);
-  /* ⚠️ 硬阴影：那个年代没有"柔和投影"，一像素、不模糊，颜色是外框那支棕。 */
+  /* ⚠️ Hard shadow: that era had no "soft shadows"; one pixel, no blur, color is the frame's brown. */
   --shadow: 1px 1px 0 #7d593b;
 }
 
 [data-ui-style="cde"] .menu-title {
-  /* 真机里文字编辑器的那一排菜单**不是一排按钮**：它是一条连续青色菜单带，
-    文字直接铺在上面。只有鼠标停住或菜单打开时，那一格才换成一小块凹槽。
-    之前的逐项描边是照着“工具栏按钮”的直觉画的，和四张真机图都对不上。 */
+  /* In the device, the text editor's menu row is **not a row of buttons**: it is a continuous teal menu band,
+     with text laid directly on it. Only when the mouse rests or the menu opens does that cell become a small groove.
+     The previous per-item outlines were drawn from a "toolbar button" intuition and do not match any of the four device screenshots. */
   height: 100%;
   margin: 0;
   padding: 0 6px;
@@ -619,13 +619,13 @@
   box-shadow: none;
 }
 
-/* 菜单已经开着时，跨到另一栏只移动指针；那一格不许抢先显出 armed 态。 */
+/* When a menu is already open, crossing to another column only moves the pointer; that cell must not preemptively show armed state. */
 [data-ui-style="cde"] .menubar[data-menu-open="true"] .menu-title:hover:not(.menu-title-open) {
   background: transparent;
   box-shadow: none;
 }
 
-/* F10 进入菜单栏后的键盘落点：与 Motif 的 active cascade 一样凹下。 */
+/* Keyboard focus after F10 enters the menu bar: sunken like Motif's active cascade. */
 [data-ui-style="cde"] :is(.menu-title:focus-visible, .menu-title-keyboard) {
   background: var(--bg-active);
   box-shadow: var(--bevel-sunken);
@@ -638,8 +638,8 @@
 }
 
 [data-ui-style="cde"] .toolbar {
-  /* 底缘由 `theme/extras.css` 统一画成“暗线 → 桃色线 → 暗线”；
-     这里不再单独压一条，否则会与那三道叠成四道。 */
+  /* The bottom edge is uniformly drawn by `theme/extras.css` as "dark line → peach line → dark line";
+     do not press another line here separately, otherwise it stacks into four lines with those three. */
   border-bottom: 1px solid var(--bevel-dark);
 }
 
@@ -657,13 +657,13 @@
 [data-ui-style="cde"] ::-webkit-scrollbar {
   width: 15px;
   height: 15px;
-  /* 真机滚动槽属于青绿窗框，暖灰只留给选中项。 */
+  /* Device scroll trough belongs to the teal window frame; warm gray is reserved for selected items. */
   background: var(--bg-subtle);
 }
 
 [data-ui-style="cde"] ::-webkit-scrollbar-track {
   background: var(--bg-subtle);
-  /* 凹槽：左上暗、右下亮（和按钮相反）。 */
+  /* Groove: dark top-left, light bottom-right (opposite of buttons). */
   box-shadow: inset 1px 1px 0 var(--bevel-dark), inset -1px -1px 0 var(--bg-raised);
 }
 
@@ -710,10 +710,10 @@
 }
 
 /*
- * 关于窗里的正文、快捷键助记符、版本号与表格统一落在 16px 原生点阵网格。
- * 这些元素在通用样式里用了 0.85/0.9em；16 × 0.85 = 13.6px，EBDT 字体没有
- * 这个 strike，WebKit 会退回平滑系统字体——截图里 `(U)`、`Leo Lee`、版本号
- * 与箭头混用的根因就在这里。
+ * Body text, shortcut mnemonics, version number, and tables in the About window all land on the 16px native bitmap grid.
+ * These elements use 0.85/0.9em in generic styles; 16 × 0.85 = 13.6px, and the EBDT font has no
+ * such strike, so WebKit falls back to a smooth system font—this is the root cause of `(U)`, `Leo Lee`, version number,
+ * and arrows mixing in the screenshot.
  */
 [data-ui-style="cde"] .about-dialog,
 [data-ui-style="cde"] .about-dialog * {
@@ -773,8 +773,8 @@
 [data-ui-style="cde"] .panel-text,
 [data-ui-style="cde"] .panel-item,
 [data-ui-style="cde"] .panel-field {
-  /* 20px 的全局界面字号会把 16px 字模放大并让 AI 面板每行只剩几个字；
-     这里把密集面板压回原生 16px 点阵，外壳字号仍照用户设置。 */
+  /* A 20px global UI font size would scale up the 16px glyphs and leave only a few characters per line in the AI panel;
+     here dense panels are pressed back to the native 16px bitmap, while shell font size still follows user settings. */
   font-size: min(1em, 16px);
   line-height: 1.6;
 }
@@ -784,8 +784,8 @@
 }
 
 [data-ui-style="cde"] .dock-tab[data-active="true"] {
-  /* 真机的选中项是一块暖灰面、深青字，斜面反过来（凹下）；并不把当前页
-     画成另一颗普通凸按钮。这样一眼能分清“能点的页”和“正在看的页”。 */
+  /* The device's selected item is a warm gray face with dark teal text, bevel reversed (sunken); it does not draw the current page
+     as another ordinary raised button. This makes "clickable pages" and "the page being viewed" distinguishable at a glance. */
   border: 0;
   background: var(--btn-bg-active);
   color: var(--btn-fg-active);

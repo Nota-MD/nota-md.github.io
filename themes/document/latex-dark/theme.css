@@ -1,13 +1,13 @@
 /*
- * 「LaTeX」的**深色那一档**（2026-10-16）。
+ * "LaTeX" **dark variant** (2026-10-16).
  *
- * ⚠️ 这一份是**颜色补丁**，不是完整主题——拼法与理由写在
- * `themes/dark/minimal.css` 头上（`themes.rs` 把两份 `concat!` 起来）。
+ * ⚠️ This is a **color patch**, not a complete theme—the assembly method and rationale are documented
+ * at the top of `themes/dark/minimal.css` (`themes.rs` combines the two `concat!`).
  *
- * ⚠️ 纸面选**偏暖的暗色**（`#1b1a17`）而不是中性的灰：这一套的性格是
- * "油墨印在纸上的论文"，配冷灰会变成"终端里的一份文档"——那是另一套主题。
- * ⚠️ 强调色那条红（浅色那份是 `#8a1c1c`）在暗底上**要提亮**（否则读不出来）：
- * 这就是"颜色是挑的、不是算的"最直接的例子。
+ * ⚠️ The paper surface uses a **warm dark tone** (`#1b1a17`) rather than neutral gray: this theme's character is
+ * "a paper printed with ink", and pairing it with cool gray would turn it into "a document in a terminal"—that's a different theme.
+ * ⚠️ The red accent (`#8a1c1c` in the light variant) **must be brightened** on a dark background (otherwise it's unreadable):
+ * this is the most direct example of "colors are chosen, not computed".
  */
 :root {
   --doc-bg: #1b1a17;
@@ -34,7 +34,7 @@
   --code-tag: #86bcc8;
 }
 
-/* 浅色那份在这六个上写死了 `color: #000000`。 */
+/* The light variant hardcodes `color: #000000` for these six. */
 h1,
 h2,
 h3,

@@ -1,30 +1,30 @@
 /**
- * **CDE Solaris 文档风格**。
+ * **CDE Solaris document style**.
  *
- * 用户原话：「还有注意模仿 **CDE 默认的文档风格**，以及**点宋**。你可以选一个
- * 点宋软链接。加一个修改：**如果主题首选的字体系统中没有，弹窗提示**。」
+ * User's exact words: "Also make sure to mimic the **CDE default document style**, and **bitmap Song**. You can pick a
+ * bitmap Song symlink. One more change: **if the theme's preferred font is not in the system, show a popup warning**."
  *
- * # 长相从哪来
+ * # Where the look comes from
  *
  * Solaris 10 Crimson uses a slate body and a rose window frame. The document
  * keeps CDE's square controls, bitmap type, and hard edges while changing the
  * paper from classic teal to the two Solaris palette anchors.
  *
- * # 点宋
+ * # Bitmap Song
  *
- * 「点宋」= **点阵宋体**那一族。硬边不能靠把点阵字形描成轮廓：那种 TTF 仍会被
- * WebKit 抗锯齿。2026-10-17 最终随包的是 WenQuanYi Bitmap Song 16px 的完整
- * TTF（中文、西文同一套字模），Zpix 与 Noto Serif 只作后备。
- * 字体随包分发；缺失属于构建错误，`ui/font-check.ts` 对随包家族直接判可用。
+ * "Bitmap Song" = the **bitmap Song typeface** family. Hard edges cannot be achieved by outlining bitmap glyphs: such TTFs are still
+ * anti-aliased by WebKit. As of 2026-10-17 the final bundled font is the complete WenQuanYi Bitmap Song 16px
+ * TTF (one glyph set for both Chinese and Latin), with Zpix and Noto Serif only as fallbacks.
+ * The font ships with the package; a missing font is a build error, and `ui/font-check.ts` treats bundled families as directly available.
  *
- * # 排版
+ * # Typography
  *
- * CDE 那套是**方角、紧排、没有花活**：圆角全 0、行高略紧、标题不加装饰线
- * （真机里标题就是同样字号的粗体），分隔线是一条 1px 的暗线。
+ * CDE's style is **square corners, tight spacing, no frills**: all corner radii 0, slightly tight line height, headings with no decorative rule
+ * (on real hardware a heading is just bold at the same size), and separators are a single 1px dark line.
  */
 
 :root {
-  /* ── 画布 ── */
+  /* ── Canvas ── */
   --doc-bg: #aeb2c3;
   --doc-fg: #171923;
   --fg: #171923;
@@ -41,8 +41,8 @@
   --accent: #b24d7a;
   --accent-fg: #ffffff;
 
-  /* ── 排版 ── */
-  /* 首选完整文泉驿点阵宋；后面是能保证中文不出豆腐块的兜底。 */
+  /* ── Typography ── */
+  /* Prefer the complete WenQuanYi Bitmap Song; the rest are fallbacks that keep Chinese from rendering as tofu. */
   --font-doc: "Nota WenQuanYi Bitmap Song", "Noto Serif", "Noto Serif CJK SC",
     "WenQuanYi Bitmap Song", "文泉驿点阵宋体", serif;
   --doc-font-size: 1em;
@@ -56,11 +56,11 @@
   --doc-h5-size: 1em;
   --doc-h6-size: 0.92em;
 
-  /* ── 选中 ── */
+  /* ── Selection ── */
   --select-text-bg-color: #b24d7a;
   --select-text-font-color: #ffffff;
 
-  /* ── 代码高亮：Solaris Crimson 的玫红、钢蓝与灰紫 ── */
+  /* ── Code highlighting: Solaris Crimson's rose, steel blue, and gray-purple ── */
   --code-comment: #5b5f70;
   --code-keyword: #8d3059;
   --code-string: #315f62;
@@ -70,7 +70,7 @@
   --code-tag: #8d3059;
 }
 
-/* ── 标题：**不加装饰线**（真机里标题就是加粗，没有 h1 那条下划线）──────── */
+/* ── Headings: **no decorative rule** (on real hardware a heading is just bold, with no h1 underline) ──────── */
 h1,
 h2,
 h3,
@@ -79,8 +79,8 @@ h5,
 h6 {
   font-weight: var(--doc-h-weight);
   line-height: var(--doc-h-line-height);
-  /* ⚠️ 不写死颜色：跟着 `--doc-fg` 走（2026-10-16 那条"深色下加粗看不见"
-     就是写死颜色埋出来的）。 */
+  /* ⚠️ Do not hardcode colors: follow `--doc-fg` (the 2026-10-16 "bold invisible on dark background"
+     issue was caused by hardcoded colors). */
   color: inherit;
   font-synthesis: none;
 }
@@ -126,15 +126,15 @@ p {
 }
 
 strong {
-  /* 字库只有一套点阵字形；`font-synthesis:none` 保证不会把 700 合成为粗体。 */
+  /* The font has only one bitmap glyph set; `font-synthesis:none` ensures 700 is not synthesized as bold. */
   font-family: "Nota WenQuanYi Bitmap Song", "Noto Serif", "Noto Serif CJK SC",
     "WenQuanYi Bitmap Song", "文泉驿点阵宋体", serif;
   font-weight: 700;
-  /* ⚠️ 继承正文色（同 2026-10-16 那条修法）。 */
+  /* ⚠️ Inherit the body text color (same fix as the 2026-10-16 issue). */
   color: inherit;
 }
 
-/* 分隔线是那条**暗线**（真机里就是一条 1px 的凹槽）。 */
+/* The separator is that **dark line** (on real hardware it is a single 1px groove). */
 hr {
   border: 0;
   border-top: 1px solid var(--border-strong);
