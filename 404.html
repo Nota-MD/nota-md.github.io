@@ -3,18 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="2; url=index.html">
   <title>Page not found — Nota</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="ibm-carbon.css">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" href="assets/nota-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <main class="hero shell">
-    <img class="hero-icon" src="assets/nota-icon.svg" alt="">
-    <p class="eyebrow">404</p>
-    <h1>Page not found.</h1>
-    <p class="lead">The requested page does not exist. Returning to the Nota home page.</p>
-    <div class="actions"><a class="button primary" href="index.html">Nota home</a></div>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Nota</a>
+      <nav aria-label="Primary navigation">
+        <a href="docs/">Docs</a>
+        <a href="zh-CN.html" lang="zh-CN">中文</a>
+      </nav>
+    </div>
+  </header>
+  <main class="simple-page wrap">
+    <div class="simple-page-inner">
+      <p class="eyebrow">404</p>
+      <h1>Page not found.</h1>
+      <p>The requested page does not exist.</p>
+      <a class="button" href="index.html">Back to Nota</a>
+    </div>
   </main>
 </body>
 </html>

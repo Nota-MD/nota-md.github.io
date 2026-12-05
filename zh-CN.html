@@ -3,286 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nota 是一款本地优先、所见即所得的 Markdown 编辑器，支持导入 Typora、GTK 与 KDE 主题。">
-  <meta name="theme-color" content="#161616">
-  <meta property="og:title" content="Nota — 本地优先的极简 Markdown 编辑器">
-  <meta property="og:description" content="打开文件就能写；格式在输入时出现，光标离开后回到干净的排版。">
+  <title>Nota：本地优先的 Markdown 编辑器</title>
+  <meta name="description" content="面向 Linux 与 Windows 的本地优先、所见即所得 Markdown 编辑器。普通文件、无需账号，支持导入 Typora、GTK 与 KDE 主题。">
+  <meta property="og:title" content="Nota：本地优先的 Markdown 编辑器">
+  <meta property="og:description" content="让双手留在键盘上，让格式退到文字后面。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/illustrations/carbon-hero.png">
-  <title>Nota — 本地优先的极简 Markdown 编辑器</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#141414">
   <link rel="icon" href="assets/nota-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="ibm-carbon.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="bar">
-      <a class="brand" href="zh-CN.html" aria-label="Nota 首页">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Nota</span>
-      </a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="zh-CN.html" aria-label="Nota 首页">Nota</a>
       <nav aria-label="主导航">
-        <a href="#writing">写作</a>
-        <a href="#features">功能</a>
-        <a href="#themes">主题</a>
-        <a href="https://nota-md.github.io/Nota-public-relations/">开发故事</a>
-        <a href="https://nota-md.github.io/Nota-theme-converter/?lang=zh">主题转换器</a>
-        <a href="#downloads">下载</a>
+        <a href="docs/">文档</a>
+        <a class="secondary-link" href="https://nota-md.github.io/Nota-public-relations/">开发故事</a>
+        <a class="secondary-link" href="https://github.com/Nota-MD/Nota">源码</a>
         <a href="index.html" lang="en">English</a>
       </nav>
-      <a class="button small" href="#downloads">获取 Nota</a>
     </div>
   </header>
 
+  <div class="subnav">
+    <div class="wrap">
+      <span class="title">Nota</span>
+      <nav aria-label="页面章节">
+        <a class="section-link" href="#themes">主题</a>
+        <a class="section-link" href="#editing">编辑</a>
+        <a class="section-link" href="#files">文件</a>
+        <a class="download" href="#download">下载</a>
+      </nav>
+    </div>
+  </div>
+
   <main>
-    <section class="hero">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Nota · 面向 Linux 与 Windows 的 Markdown 编辑器</p>
-          <h1>一款本地优先、极简的 Markdown 编辑器。</h1>
-          <p class="lead">
-            打开文件就开始写。格式在输入时出现，随后退回到安静的页面里。
-            不需要账号，也没有专有数据库。
-          </p>
-          <div class="hero-banners">
-            <a class="hero-banner hero-action" href="https://github.com/Nota-MD/Nota/releases/latest">
-              <strong>下载 Nota</strong><span aria-hidden="true">↓</span>
-            </a>
-            <a class="hero-banner hero-action secondary" href="https://nota-md.github.io/Nota-theme-converter/?lang=zh">
-              <strong>主题转换器</strong><span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <div class="hero-tags">
-            <span>Debian</span><span>RPM</span><span>AppImage</span><span>Windows</span><span>本地文件</span>
-          </div>
+    <header class="hero wrap">
+      <h1>Nota</h1>
+      <p class="tagline">让双手留在键盘上，让格式退到文字后面。</p>
+
+      <div class="document-window" id="document-window">
+        <div class="markdown-demo" id="markdown-demo">
+          <p><span class="mark" aria-hidden="true"># </span>田野笔记</p>
+          <p>格式是<strong><span class="mark" aria-hidden="true">**</span>写作本身的一部分<span class="mark" aria-hidden="true">**</span></strong>。它在输入时逐渐成形，随后退回安静的页面。</p>
+          <blockquote><p><span class="mark" aria-hidden="true">&gt; </span>源码标记只在光标所在的位置出现。</p></blockquote>
+          <p>也可以直接从终端打开文件：<code>nota notes.md</code></p>
         </div>
-        <div class="hero-stage" aria-label="Nota 编辑器预览">
-          <div class="app-preview">
-            <div class="app-titlebar"><i></i><i></i><i></i><strong>notes.md</strong><span>— Nota</span></div>
-            <div class="app-panes">
-              <pre># Field notes
+      </div>
 
-Formatting is **part of the**
-**writing**.
+      <div class="demo-actions">
+        <button class="text-button" id="source-toggle" type="button" aria-pressed="false" data-show-label="显示 Markdown 源码" data-hide-label="隐藏 Markdown 源码">显示 Markdown 源码</button>
+      </div>
 
-&gt; Source marks appear only
-&gt; when you need them.
+      <div class="download-block" id="download">
+        <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">下载 Nota</a>
+        <p class="availability">支持 <a href="https://github.com/Nota-MD/Nota/releases/latest">Debian</a>、<a href="https://github.com/Nota-MD/Nota/releases/latest">RPM</a>、<a href="https://github.com/Nota-MD/Nota/releases/latest">AppImage</a> 与 <a href="https://github.com/Nota-MD/Nota/releases/latest">Windows</a></p>
+      </div>
+    </header>
 
-```sh
-nota notes.md
-```</pre>
-              <div class="app-rendered">
-                <h3>Field notes</h3>
-                <p>Formatting is <strong>part of the writing</strong>.</p>
-                <blockquote>Source marks appear only when you need them.</blockquote>
-                <code>nota notes.md</code>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section class="section wrap" aria-label="为什么选择 Nota">
+      <div class="duo">
+        <p><strong>没有账号、数据库或同步服务。</strong>Nota 打开一个文件，然后退到一旁。你的笔记就是文件夹里的普通 Markdown 文件。</p>
+        <p><strong>专注段落，不看工具栏。</strong>标题、强调、引用和代码随输入自然成形。更少按钮，也更少选择。</p>
       </div>
     </section>
 
-    <section class="writing-section shell" id="writing">
-      <p class="eyebrow">坐下来，开始写</p>
-      <h2>格式就在文字里，<br>不需要离开页面。</h2>
-      <p class="lead">
-        标题、强调、引用和代码都在输入时直接成形。文字仍然是普通的 Markdown，
-        随时可以交给任何工具继续处理。
-      </p>
-      <figure class="typing-figure">
-        <div class="illustration-frame">
-          <img src="assets/nota-editing-demo.gif" alt="在 Nota 中逐字输入 Markdown：标题、粗体、链接和列表随输入即时排版" width="960" height="787">
-        </div>
-        <figcaption>
-          <span>输入时即时排版</span>
-          <span>源码标记只在需要时出现</span>
-        </figcaption>
+    <section class="section wrap" id="themes">
+      <p class="eyebrow">主题</p>
+      <h2 class="section-title">同样的文字，不同的纸面。</h2>
+      <div class="theme-tabs" id="theme-tabs" role="group" aria-label="文档主题">
+        <button type="button" aria-pressed="true" data-theme="adwaita">Adwaita</button>
+        <button type="button" aria-pressed="false" data-theme="minimal-dark">极简深色</button>
+        <button type="button" aria-pressed="false" data-theme="latex">LaTeX</button>
+        <button type="button" aria-pressed="false" data-theme="github">GitHub</button>
+      </div>
+      <figure class="screenshot">
+        <img id="theme-screenshot" src="assets/themes/document/adwaita.png" alt="Nota 中的 Adwaita 文档主题" data-alt-suffix="文档主题">
       </figure>
+      <p class="availability text-links"><a href="https://nota-md.github.io/Nota-theme-converter/?lang=zh">导入 Typora、GTK 或 KDE 主题</a> &nbsp;·&nbsp; <a href="https://github.com/Nota-MD/Nota-themes">查看全部主题</a></p>
     </section>
 
-    <section class="desktop-feature shell wide" id="desktop">
-      <div class="desktop-copy">
-        <p class="eyebrow">为桌面而生</p>
-        <h2>熟悉的地方更顺手，<br>其余时候保持安静。</h2>
-        <p>
-          Nota 以原生窗口运行，直接读写本地文件；紧凑的 GNOME 风格工作台，
-          也可以换上一套与桌面相配的主题。
-        </p>
-        <ul class="desktop-points">
-          <li>原生窗口与直接文件访问</li>
-          <li>键盘优先，界面不堆叠多余控件</li>
-          <li>界面与文档主题只由普通 CSS 组成</li>
-        </ul>
-      </div>
-      <figure class="illustration-frame">
-        <img src="assets/illustrations/carbon-desktop.svg" alt="以 IBM Carbon 风格绘制的 Nota 桌面工作区" width="1600" height="720" loading="lazy">
+    <section class="section wrap" id="editing">
+      <p class="eyebrow">编辑</p>
+      <h2 class="section-title">只在需要时看见结构。</h2>
+      <p class="section-lead">把光标移进一段文字，它的 Markdown 标记就会出现；移开之后，它们重新淡出。</p>
+      <figure class="screenshot">
+        <img loading="lazy" src="assets/nota-editing-demo.gif" alt="在 Nota 中逐字输入 Markdown：标题、粗体、链接和列表随输入即时排版">
       </figure>
-    </section>
-
-    <section class="converter-teaser shell wide" id="theme-converter">
-      <figure class="converter-art">
-        <img src="assets/illustrations/carbon-themes.svg" alt="以 IBM Carbon 风格绘制的主题转换流程" width="1600" height="720" loading="lazy">
-      </figure>
-      <div class="converter-copy">
-        <p class="eyebrow">主题工具</p>
-        <h2>把正在使用的主题带到 Nota。</h2>
-        <p>
-          拖入 Typora、GNOME/GTK 或 KDE 主题。转换器在本地读取配色、排版和几何参数，
-          生成可以直接导入 Nota 的界面主题目录。
-        </p>
-        <a class="button primary" href="https://nota-md.github.io/Nota-theme-converter/?lang=zh">打开转换器</a>
+      <div class="duo">
+        <p><strong>键盘优先。</strong>为写作常用的操作提供快捷键，而不是堆满界面的按钮。</p>
+        <p><strong>原生速度。</strong>独立的桌面窗口直接读写文件，不必等待一个浏览器标签页。</p>
       </div>
     </section>
 
-    <section class="feature-section shell" id="features">
-      <article>
-        <span class="feature-number">01</span>
-        <div>
-          <h3>文件一直是你的</h3>
-          <p>每份笔记都是普通 Markdown 文件。没有专有数据库，也没有无法带走的内容。</p>
-        </div>
-      </article>
-      <article>
-        <span class="feature-number">02</span>
-        <div>
-          <h3>结构跟着光标出现</h3>
-          <p>平时看到排版结果；需要修改时，标题、强调与代码的源码标记才安静出现。</p>
-        </div>
-      </article>
-      <article>
-        <span class="feature-number">03</span>
-        <div>
-          <h3>桌面应用的速度</h3>
-          <p>原生窗口与本地文件读写。启动、切换文档和打开大文件不依赖浏览器标签页。</p>
-        </div>
-      </article>
+    <section class="section wrap">
+      <h2 class="section-title">亲手打开，比描述更直观。</h2>
+      <p class="section-lead">打开一个文件，然后开始写。</p>
+      <div class="hero-art"><img loading="lazy" src="assets/illustrations/carbon-desktop.svg" alt="Nota 桌面工作区"></div>
+      <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">下载 Nota</a>
     </section>
 
-    <section class="theme-section shell wide" id="themes">
-      <div class="theme-section-head">
-        <div>
-          <p class="eyebrow">Nota Themes</p>
-          <h2>换一套纸面，<br>不换你的文字。</h2>
-        </div>
-        <div>
-          <p>
-            界面主题改变工作台，文档主题改变纸面。两套主题都只由 CSS
-            与同目录资源组成，这里展示的是仓库中的实时主题。
-          </p>
-          <a class="text-link" href="https://github.com/Nota-MD/Nota-themes">查看完整主题目录 <span>↗</span></a>
-        </div>
-      </div>
-
-      <div class="theme-compare">
-        <article class="mini-theme-panel">
-          <header>
-            <div>
-              <span class="mini-kicker">界面主题</span>
-              <strong id="home-ui-name">Adwaita</strong>
-            </div>
-            <div class="mini-swatches" role="radiogroup" aria-label="切换界面主题">
-              <button class="ui-pill active" data-ui="adwaita" data-name="Adwaita" style="--pill:#3584e4" aria-label="Adwaita" aria-checked="true"></button>
-              <button class="ui-pill" data-ui="ghub" data-name="GitHub" style="--pill:#0969da" aria-label="GitHub" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="plasma" data-name="Breeze / Plasma" style="--pill:#1d7fb8" aria-label="Breeze / Plasma" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="macos" data-name="macOS" style="--pill:#007aff" aria-label="macOS" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="windows" data-name="Windows 11" style="--pill:#0067c0" aria-label="Windows 11" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="windows10" data-name="Windows 10" style="--pill:#0078d7" aria-label="Windows 10" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="yaru" data-name="Yaru" style="--pill:#e95420" aria-label="Yaru" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="carbon" data-name="Carbon-inspired" style="--pill:#0f62fe" aria-label="Carbon-inspired" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="cde" data-name="CDE-inspired" style="--pill:#eda870" aria-label="CDE-inspired" aria-checked="false"></button>
-              <button class="ui-pill" data-ui="cde-solaris" data-name="CDE Solaris" style="--pill:#b24d7a" aria-label="CDE Solaris" aria-checked="false"></button>
-            </div>
-          </header>
-          <div class="mini-frame">
-            <iframe id="home-ui-preview" src="ui-theme.html?theme=adwaita&amp;lang=zh" title="Adwaita 界面主题预览"></iframe>
-          </div>
-        </article>
-
-        <article class="mini-theme-panel">
-          <header>
-            <div>
-              <span class="mini-kicker">文档主题</span>
-              <strong id="home-doc-name">Adwaita</strong>
-            </div>
-            <div class="mini-swatches" role="radiogroup" aria-label="切换文档主题">
-              <button class="doc-pill active" data-theme="adwaita" data-name="Adwaita" style="--pill:#2670c4" aria-label="Adwaita" aria-checked="true"></button>
-              <button class="doc-pill" data-theme="adwaita-dark" data-name="Adwaita Dark" style="--pill:#3584e4" aria-label="Adwaita Dark" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="minimal" data-name="Minimal" style="--pill:#1a1a1a" aria-label="Minimal" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="minimal-dark" data-name="Minimal Dark" style="--pill:#d7d6d2" aria-label="Minimal Dark" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="latex" data-name="LaTeX" style="--pill:#8a1c1c" aria-label="LaTeX" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="latex-dark" data-name="LaTeX Dark" style="--pill:#d4695f" aria-label="LaTeX Dark" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="cde" data-name="CDE-inspired" style="--pill:#eda870" aria-label="CDE-inspired" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="cde-solaris" data-name="CDE Solaris" style="--pill:#b24d7a" aria-label="CDE Solaris" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="vellum" data-name="Vellum" style="--pill:#8b3026" aria-label="Vellum" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="github" data-name="GitHub" style="--pill:#0969da" aria-label="GitHub" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="github-dark" data-name="GitHub Dark" style="--pill:#2f81f7" aria-label="GitHub Dark" aria-checked="false"></button>
-              <button class="doc-pill" data-theme="ibm-documentation" data-name="IBM Documentation" style="--pill:#0f62fe" aria-label="IBM Documentation" aria-checked="false"></button>
-            </div>
-          </header>
-          <div class="mini-frame">
-            <iframe id="home-doc-preview" src="doc-theme.html?theme=adwaita&amp;compact=1&amp;lang=zh" title="Adwaita 文档主题预览"></iframe>
-          </div>
-        </article>
-      </div>
-
-      <div class="theme-gallery">
-        <div class="theme-gallery-head">
-          <h3>界面主题</h3>
-          <p>所有截图使用相同正文、窗口尺寸与工具栏状态。</p>
-        </div>
-        <div class="theme-gallery-grid">
-          <figure><img src="assets/themes/ui/adwaita.png" alt="Adwaita 界面主题" loading="lazy"><figcaption>Adwaita</figcaption></figure>
-          <figure><img src="assets/themes/ui/ghub.png" alt="GitHub 界面主题" loading="lazy"><figcaption>GitHub</figcaption></figure>
-          <figure><img src="assets/themes/ui/plasma.png" alt="Breeze Plasma 界面主题" loading="lazy"><figcaption>Breeze / Plasma</figcaption></figure>
-          <figure><img src="assets/themes/ui/macos.png" alt="macOS 界面主题" loading="lazy"><figcaption>macOS</figcaption></figure>
-          <figure><img src="assets/themes/ui/windows.png" alt="Windows 11 界面主题" loading="lazy"><figcaption>Windows 11</figcaption></figure>
-          <figure><img src="assets/themes/ui/windows10.png" alt="Windows 10 界面主题" loading="lazy"><figcaption>Windows 10</figcaption></figure>
-          <figure><img src="assets/themes/ui/yaru.png" alt="Yaru 界面主题" loading="lazy"><figcaption>Yaru</figcaption></figure>
-          <figure><img src="assets/themes/ui/carbon.png" alt="Carbon 界面主题" loading="lazy"><figcaption>Carbon-inspired</figcaption></figure>
-          <figure><img src="assets/themes/ui/cde.png" alt="CDE 界面主题" loading="lazy"><figcaption>CDE-inspired</figcaption></figure>
-          <figure><img src="assets/themes/ui/cde-solaris.png" alt="CDE Solaris 界面主题" loading="lazy"><figcaption>CDE Solaris</figcaption></figure>
-        </div>
-      </div>
-
-      <div class="theme-gallery">
-        <div class="theme-gallery-head">
-          <h3>文档主题</h3>
-          <p>同一份测试文档下的正文、代码、表格、任务列表与提示框。</p>
-        </div>
-        <div class="theme-gallery-grid">
-          <figure><img src="assets/themes/document/adwaita.png" alt="Adwaita 文档主题" loading="lazy"><figcaption>Adwaita</figcaption></figure>
-          <figure><img src="assets/themes/document/adwaita-dark.png" alt="Adwaita 深色文档主题" loading="lazy"><figcaption>Adwaita 深色</figcaption></figure>
-          <figure><img src="assets/themes/document/minimal.png" alt="极简文档主题" loading="lazy"><figcaption>极简</figcaption></figure>
-          <figure><img src="assets/themes/document/minimal-dark.png" alt="极简深色文档主题" loading="lazy"><figcaption>极简深色</figcaption></figure>
-          <figure><img src="assets/themes/document/latex.png" alt="LaTeX 文档主题" loading="lazy"><figcaption>LaTeX</figcaption></figure>
-          <figure><img src="assets/themes/document/latex-dark.png" alt="LaTeX 深色文档主题" loading="lazy"><figcaption>LaTeX 深色</figcaption></figure>
-          <figure><img src="assets/themes/document/cde.png" alt="CDE 文档主题" loading="lazy"><figcaption>CDE-inspired</figcaption></figure>
-          <figure><img src="assets/themes/document/cde-solaris.png" alt="CDE Solaris 文档主题" loading="lazy"><figcaption>CDE Solaris</figcaption></figure>
-          <figure><img src="assets/themes/document/vellum.png" alt="Vellum 文档主题" loading="lazy"><figcaption>Vellum</figcaption></figure>
-          <figure><img src="assets/themes/document/github.png" alt="GitHub 文档主题" loading="lazy"><figcaption>GitHub</figcaption></figure>
-          <figure><img src="assets/themes/document/github-dark.png" alt="GitHub 深色文档主题" loading="lazy"><figcaption>GitHub 深色</figcaption></figure>
-          <figure><img src="assets/themes/document/ibm-documentation.png" alt="IBM Documentation 文档主题" loading="lazy"><figcaption>IBM Documentation</figcaption></figure>
-        </div>
+    <section class="section wrap" id="files">
+      <p class="eyebrow">100% 普通 MARKDOWN</p>
+      <h2 class="section-title">笔记就是文件。</h2>
+      <p class="section-lead">Nota 不会把它们包进任何专有格式。你随时可以使用其他工具。</p>
+      <pre class="file-tree">notes/
+├── field-notes.md
+├── ideas/
+│   └── next-post.md
+└── assets/
+    └── diagram.png</pre>
+      <div class="duo">
+        <p><strong>可携带。</strong>用你已经信任的工具复制、同步和备份。</p>
+        <p><strong>开放。</strong>阅读源码、从源码构建、提交 issue。项目一直在 GitHub 上。</p>
       </div>
     </section>
 
-    <section class="closing shell" id="downloads">
-      <img class="closing-icon" src="assets/nota-icon.svg" alt="">
-      <p class="eyebrow">最新版本</p>
-      <h2>把下一段话写下来。</h2>
-      <p class="lead narrow">下载适用于你的安装包，或阅读文档后从源码构建。</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/Nota-MD/Nota/releases/latest">前往最新版本</a>
-        <a class="text-link" href="docs/">阅读文档 <span>↗</span></a>
-      </div>
+    <section class="section wrap">
+      <p class="eyebrow">开发故事</p>
+      <h2 class="section-title">为什么做 Nota。</h2>
+      <p class="section-lead">来自开发和日常使用者的记录。</p>
+      <a class="button" href="https://nota-md.github.io/Nota-public-relations/">阅读开发故事</a>
+    </section>
+
+    <section class="section wrap">
+      <h2 class="section-title">把它当作自己的地方。</h2>
+      <p class="section-lead">下载 Nota，打开文件，写下下一段。</p>
+      <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">下载 Nota</a>
+      <p class="availability"><a href="docs/">阅读文档</a></p>
     </section>
   </main>
 
-  <footer class="shell">
-    <span>© 2026 Nota</span>
-    <span><a href="https://github.com/Nota-MD/Nota">源码</a> · <a href="https://nota-md.github.io/Nota-public-relations/">开发故事</a> · <a href="index.html" lang="en">English</a></span>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Nota</h2>
+          <a href="https://github.com/Nota-MD/Nota/releases/latest">下载</a>
+          <a href="docs/">文档</a>
+          <a href="https://github.com/Nota-MD/Nota">源码</a>
+        </div>
+        <div>
+          <h2>主题</h2>
+          <a href="https://nota-md.github.io/Nota-theme-converter/?lang=zh">主题转换器</a>
+          <a href="https://github.com/Nota-MD/Nota-themes">全部主题</a>
+          <a href="ui-theme.html?theme=adwaita&amp;lang=zh">界面预览</a>
+          <a href="doc-theme.html?theme=adwaita&amp;compact=1&amp;lang=zh">文档预览</a>
+        </div>
+        <div>
+          <h2>关于</h2>
+          <a href="https://nota-md.github.io/Nota-public-relations/">开发故事</a>
+          <a href="https://github.com/Nota-MD/Nota/releases">版本发布</a>
+        </div>
+        <div>
+          <h2>语言</h2>
+          <a href="index.html" lang="en">English</a>
+          <a href="zh-CN.html" aria-current="page">简体中文</a>
+        </div>
+      </div>
+      <p class="fine-print">© 2026 Nota</p>
+    </div>
   </footer>
 </body>
 </html>

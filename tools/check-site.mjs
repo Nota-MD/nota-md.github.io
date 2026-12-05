@@ -70,6 +70,8 @@ for (const id of documentThemes) {
 requireFile("assets/interface-themes-light.png", "light interface gallery");
 requireFile("assets/interface-themes-dark.png", "dark interface gallery");
 requireFile("assets/document-themes.png", "document theme gallery");
+requireFile("home.css", "landing page design");
+requireFile("home.js", "landing page interactions");
 requireFile("ibm-carbon.css", "IBM Carbon site layer");
 requireFile("assets/illustrations/carbon-hero.png", "social preview artwork");
 requireFile("assets/illustrations/carbon-hero.svg", "Carbon hero artwork");
