@@ -285,7 +285,7 @@ img {
 }
 
 .text-button,
-.theme-tabs button {
+.theme-tabs label {
   padding: 4px 2px;
   border: 0;
   border-bottom: 1px solid transparent;
@@ -302,12 +302,11 @@ img {
 }
 
 .text-button:hover,
-.theme-tabs button:hover {
+.theme-tabs label:hover {
   color: var(--fg);
 }
 
-.text-button[aria-pressed="true"],
-.theme-tabs button[aria-pressed="true"] {
+.text-button[aria-pressed="true"] {
   border-bottom-color: currentColor;
   color: var(--fg);
 }
@@ -332,6 +331,19 @@ img {
 .button:hover {
   opacity: 0.84;
   transform: translateY(-1px);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button-alt {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
 }
 
 .availability {
@@ -409,6 +421,24 @@ img {
   border-radius: 6px;
 }
 
+.theme-switcher {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.theme-switcher > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .theme-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -416,8 +446,33 @@ img {
   margin: 36px 0 32px;
 }
 
-.theme-tabs button {
+.theme-tabs label {
   margin: 0 10px;
+}
+
+.theme-switcher:focus-within .theme-tabs {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.theme-stage .theme-screenshot {
+  display: none;
+}
+
+#document-theme-adwaita:checked ~ .theme-tabs label[for="document-theme-adwaita"],
+#document-theme-minimal-dark:checked ~ .theme-tabs label[for="document-theme-minimal-dark"],
+#document-theme-latex:checked ~ .theme-tabs label[for="document-theme-latex"],
+#document-theme-github:checked ~ .theme-tabs label[for="document-theme-github"] {
+  border-bottom-color: currentColor;
+  color: var(--fg);
+}
+
+#document-theme-adwaita:checked ~ .theme-stage .theme-screenshot[data-theme="adwaita"],
+#document-theme-minimal-dark:checked ~ .theme-stage .theme-screenshot[data-theme="minimal-dark"],
+#document-theme-latex:checked ~ .theme-stage .theme-screenshot[data-theme="latex"],
+#document-theme-github:checked ~ .theme-stage .theme-screenshot[data-theme="github"] {
+  display: block;
 }
 
 .text-links {

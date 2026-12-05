@@ -21,7 +21,7 @@
       <a class="brand" href="zh-CN.html" aria-label="Nota 首页">Nota</a>
       <nav aria-label="主导航">
         <a href="docs/">文档</a>
-        <a class="secondary-link" href="https://nota-md.github.io/Nota-public-relations/">开发故事</a>
+        <a class="secondary-link" href="https://nota-md.github.io/Nota-public-relations/">公共关系</a>
         <a class="secondary-link" href="https://github.com/Nota-MD/Nota">源码</a>
         <a href="index.html" lang="en">English</a>
       </nav>
@@ -74,15 +74,24 @@
     <section class="section wrap" id="themes">
       <p class="eyebrow">主题</p>
       <h2 class="section-title">同样的文字，不同的纸面。</h2>
-      <div class="theme-tabs" id="theme-tabs" role="group" aria-label="文档主题">
-        <button type="button" aria-pressed="true" data-theme="adwaita">Adwaita</button>
-        <button type="button" aria-pressed="false" data-theme="minimal-dark">极简深色</button>
-        <button type="button" aria-pressed="false" data-theme="latex">LaTeX</button>
-        <button type="button" aria-pressed="false" data-theme="github">GitHub</button>
-      </div>
-      <figure class="screenshot">
-        <img id="theme-screenshot" src="assets/themes/document/adwaita.png" alt="Nota 中的 Adwaita 文档主题" data-alt-suffix="文档主题">
-      </figure>
+      <fieldset class="theme-switcher" id="theme-tabs" aria-label="文档主题">
+        <input type="radio" name="document-theme" id="document-theme-adwaita" checked>
+        <input type="radio" name="document-theme" id="document-theme-minimal-dark">
+        <input type="radio" name="document-theme" id="document-theme-latex">
+        <input type="radio" name="document-theme" id="document-theme-github">
+        <div class="theme-tabs">
+          <label for="document-theme-adwaita">Adwaita</label>
+          <label for="document-theme-minimal-dark">极简深色</label>
+          <label for="document-theme-latex">LaTeX</label>
+          <label for="document-theme-github">GitHub</label>
+        </div>
+        <figure class="screenshot theme-stage">
+          <img class="theme-screenshot" data-theme="adwaita" src="assets/themes/document/adwaita.png" alt="Nota 中的 Adwaita 文档主题">
+          <img class="theme-screenshot" data-theme="minimal-dark" src="assets/themes/document/minimal-dark.png" alt="Nota 中的极简深色文档主题">
+          <img class="theme-screenshot" data-theme="latex" src="assets/themes/document/latex.png" alt="Nota 中的 LaTeX 文档主题">
+          <img class="theme-screenshot" data-theme="github" src="assets/themes/document/github.png" alt="Nota 中的 GitHub 文档主题">
+        </figure>
+      </fieldset>
       <p class="availability text-links"><a href="https://nota-md.github.io/Nota-theme-converter/?lang=zh">导入 Typora、GTK 或 KDE 主题</a> &nbsp;·&nbsp; <a href="https://github.com/Nota-MD/Nota-themes">查看全部主题</a></p>
     </section>
 
@@ -123,10 +132,13 @@
     </section>
 
     <section class="section wrap">
-      <p class="eyebrow">开发故事</p>
-      <h2 class="section-title">为什么做 Nota。</h2>
-      <p class="section-lead">来自开发和日常使用者的记录。</p>
-      <a class="button" href="https://nota-md.github.io/Nota-public-relations/">阅读开发故事</a>
+      <p class="eyebrow">公共关系</p>
+      <h2 class="section-title">不只是版本记录。</h2>
+      <p class="section-lead">Nota 背后的原则、软件中的取舍，以及开发过程中值得留下的故事。</p>
+      <div class="button-row">
+        <a class="button" href="https://nota-md.github.io/Nota-public-relations/Philosophy/">软件哲学</a>
+        <a class="button button-alt" href="https://nota-md.github.io/Nota-public-relations/Stories/">开发故事</a>
+      </div>
     </section>
 
     <section class="section wrap">
@@ -155,7 +167,8 @@
         </div>
         <div>
           <h2>关于</h2>
-          <a href="https://nota-md.github.io/Nota-public-relations/">开发故事</a>
+          <a href="https://nota-md.github.io/Nota-public-relations/Philosophy/">软件哲学</a>
+          <a href="https://nota-md.github.io/Nota-public-relations/Stories/">开发故事</a>
           <a href="https://github.com/Nota-MD/Nota/releases">版本发布</a>
         </div>
         <div>

@@ -21,7 +21,7 @@
       <a class="brand" href="index.html" aria-label="Nota home">Nota</a>
       <nav aria-label="Primary navigation">
         <a href="docs/">Docs</a>
-        <a class="secondary-link" href="https://nota-md.github.io/Nota-public-relations/">Stories</a>
+        <a class="secondary-link" href="https://nota-md.github.io/Nota-public-relations/">Public relations</a>
         <a class="secondary-link" href="https://github.com/Nota-MD/Nota">Source</a>
         <a href="zh-CN.html" lang="zh-CN">中文</a>
       </nav>
@@ -74,15 +74,24 @@
     <section class="section wrap" id="themes">
       <p class="eyebrow">THEMES</p>
       <h2 class="section-title">Same words. Different page.</h2>
-      <div class="theme-tabs" id="theme-tabs" role="group" aria-label="Document theme">
-        <button type="button" aria-pressed="true" data-theme="adwaita">Adwaita</button>
-        <button type="button" aria-pressed="false" data-theme="minimal-dark">Minimal Dark</button>
-        <button type="button" aria-pressed="false" data-theme="latex">LaTeX</button>
-        <button type="button" aria-pressed="false" data-theme="github">GitHub</button>
-      </div>
-      <figure class="screenshot">
-        <img id="theme-screenshot" src="assets/themes/document/adwaita.png" alt="Adwaita document theme in Nota" data-alt-suffix="document theme in Nota">
-      </figure>
+      <fieldset class="theme-switcher" id="theme-tabs" aria-label="Document theme">
+        <input type="radio" name="document-theme" id="document-theme-adwaita" checked>
+        <input type="radio" name="document-theme" id="document-theme-minimal-dark">
+        <input type="radio" name="document-theme" id="document-theme-latex">
+        <input type="radio" name="document-theme" id="document-theme-github">
+        <div class="theme-tabs">
+          <label for="document-theme-adwaita">Adwaita</label>
+          <label for="document-theme-minimal-dark">Minimal Dark</label>
+          <label for="document-theme-latex">LaTeX</label>
+          <label for="document-theme-github">GitHub</label>
+        </div>
+        <figure class="screenshot theme-stage">
+          <img class="theme-screenshot" data-theme="adwaita" src="assets/themes/document/adwaita.png" alt="Adwaita document theme in Nota">
+          <img class="theme-screenshot" data-theme="minimal-dark" src="assets/themes/document/minimal-dark.png" alt="Minimal Dark document theme in Nota">
+          <img class="theme-screenshot" data-theme="latex" src="assets/themes/document/latex.png" alt="LaTeX document theme in Nota">
+          <img class="theme-screenshot" data-theme="github" src="assets/themes/document/github.png" alt="GitHub document theme in Nota">
+        </figure>
+      </fieldset>
       <p class="availability text-links"><a href="https://nota-md.github.io/Nota-theme-converter/">Import a Typora, GTK or KDE theme</a> &nbsp;·&nbsp; <a href="https://github.com/Nota-MD/Nota-themes">All themes</a></p>
     </section>
 
@@ -123,10 +132,13 @@
     </section>
 
     <section class="section wrap">
-      <p class="eyebrow">STORIES</p>
-      <h2 class="section-title">Why Nota exists.</h2>
-      <p class="section-lead">Notes from the people building and using it.</p>
-      <a class="button" href="https://nota-md.github.io/Nota-public-relations/">Read the stories</a>
+      <p class="eyebrow">PUBLIC RELATIONS</p>
+      <h2 class="section-title">More than a changelog.</h2>
+      <p class="section-lead">The principles behind Nota, the decisions inside it, and the stories around building it.</p>
+      <div class="button-row">
+        <a class="button" href="https://nota-md.github.io/Nota-public-relations/Philosophy/">Software philosophy</a>
+        <a class="button button-alt" href="https://nota-md.github.io/Nota-public-relations/Stories/">Development stories</a>
+      </div>
     </section>
 
     <section class="section wrap">
@@ -155,7 +167,8 @@
         </div>
         <div>
           <h2>About</h2>
-          <a href="https://nota-md.github.io/Nota-public-relations/">Stories</a>
+          <a href="https://nota-md.github.io/Nota-public-relations/Philosophy/">Philosophy</a>
+          <a href="https://nota-md.github.io/Nota-public-relations/Stories/">Stories</a>
           <a href="https://github.com/Nota-MD/Nota/releases">Releases</a>
         </div>
         <div>

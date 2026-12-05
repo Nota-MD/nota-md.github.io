@@ -42,6 +42,21 @@ function requireFile(file, message) {
 for (const page of pages) {
   requireFile(page, "localized landing page");
   const html = fs.readFileSync(path.join(root, page), "utf8");
+  if ((html.match(/name="document-theme"/g) ?? []).length !== 4) {
+    console.error(`${page}: expected four native document-theme radio controls`);
+    failed = true;
+  }
+  for (const id of ["adwaita", "minimal-dark", "latex", "github"]) {
+    if (!html.includes(`class="theme-screenshot" data-theme="${id}"`)) {
+      console.error(`${page}: missing ${id} document-theme preview image`);
+      failed = true;
+    }
+  }
+  if (!html.includes("/Nota-public-relations/Philosophy/") ||
+      !html.includes("/Nota-public-relations/Stories/")) {
+    console.error(`${page}: public-relations category links are incomplete`);
+    failed = true;
+  }
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const target = match[1].replaceAll("&amp;", "&").split(/[?#]/)[0];
     if (
@@ -72,6 +87,11 @@ requireFile("assets/interface-themes-dark.png", "dark interface gallery");
 requireFile("assets/document-themes.png", "document theme gallery");
 requireFile("home.css", "landing page design");
 requireFile("home.js", "landing page interactions");
+const homeCss = fs.readFileSync(path.join(root, "home.css"), "utf8");
+if (!homeCss.includes(":checked ~ .theme-stage")) {
+  console.error("home.css: document theme radios do not control the preview images");
+  failed = true;
+}
 requireFile("ibm-carbon.css", "IBM Carbon site layer");
 requireFile("assets/illustrations/carbon-hero.png", "social preview artwork");
 requireFile("assets/illustrations/carbon-hero.svg", "Carbon hero artwork");

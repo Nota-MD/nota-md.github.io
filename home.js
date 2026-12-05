@@ -26,17 +26,3 @@ sourceButton?.addEventListener("click", () => {
     ? sourceButton.dataset.hideLabel
     : sourceButton.dataset.showLabel;
 });
-
-const themeTabs = [...document.querySelectorAll("#theme-tabs button")];
-const themeScreenshot = document.querySelector("#theme-screenshot");
-
-for (const tab of themeTabs) {
-  tab.addEventListener("click", () => {
-    for (const other of themeTabs) {
-      other.setAttribute("aria-pressed", String(other === tab));
-    }
-
-    themeScreenshot.src = `assets/themes/document/${tab.dataset.theme}.png`;
-    themeScreenshot.alt = `${tab.textContent} ${themeScreenshot.dataset.altSuffix}`;
-  });
-}
