@@ -149,10 +149,125 @@ try {
   );
 
   await appendParagraphs(frame, 1);
+  await frame.evaluate(() => {
+    const proseRoot = document.querySelector(".ProseMirror");
+    if (!(proseRoot instanceof HTMLElement)) throw new Error("editor is missing");
+    proseRoot.dispatchEvent(
+      new CompositionEvent("compositionstart", { bubbles: true, data: "" }),
+    );
+    document.execCommand("insertText", false, "**1**");
+    proseRoot.dispatchEvent(
+      new CompositionEvent("compositionend", { bubbles: true, data: "**1**" }),
+    );
+  });
+  await new Promise((resolveWait) => setTimeout(resolveWait, 300));
+  assert(
+    await frame.evaluate(
+      () => [...document.querySelectorAll(".ProseMirror strong")].filter(
+        (item) => item.textContent === "1",
+      ).length >= 2,
+    ),
+    "composition-committed **1** did not become strong text",
+  );
+
+  await appendParagraphs(frame, 1);
   await prose.type("<section>", { delay: 40 });
   await frame.waitForFunction(
     () => (document.querySelector(".ProseMirror")?.textContent ?? "").includes("<section></section>"),
   );
+
+  const mobilePage = await browser.newPage();
+  await mobilePage.setViewport({
+    width: 390,
+    height: 844,
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+  });
+  await mobilePage.goto(base, { waitUntil: "domcontentloaded" });
+  const mobileFrame = await editorFrame(mobilePage);
+  await mobileFrame.evaluate(() => {
+    const proseRoot = document.querySelector(".ProseMirror");
+    const view = window.__notaDemoView;
+    if (!(proseRoot instanceof HTMLElement) || !view) {
+      throw new Error("ProseMirror view is missing");
+    }
+    const paragraph = view.state.schema.nodes.paragraph;
+    if (!paragraph) throw new Error("paragraph node is missing");
+    const literal = paragraph.create(null, view.state.schema.text("**1**"));
+    const target = paragraph.create(
+      null,
+      view.state.schema.text("Touch this paragraph"),
+    );
+    const insert = view.state.tr
+      .insert(view.state.doc.content.size, [literal, target])
+      .setMeta("nota-mark-hint-literal", true);
+    view.dispatch(insert);
+
+    let literalStart = -1;
+    view.state.doc.descendants((node, position) => {
+      if (node.isTextblock && node.textContent === "**1**") {
+        literalStart = position + 1;
+        return false;
+      }
+      return true;
+    });
+    if (literalStart < 0) throw new Error("literal paragraph was not inserted");
+    const selectionType = view.state.selection.constructor;
+    view.dispatch(
+      view.state.tr
+        .setSelection(selectionType.create(view.state.doc, literalStart + 4))
+        .setMeta("nota-mark-hint-literal", true),
+    );
+
+  });
+  const iframe = await mobilePage.$('iframe[title="Live Nota editor demo"]');
+  assert(iframe, "mobile editor iframe is missing");
+  await iframe.evaluate((element) => element.scrollIntoView({ block: "start" }));
+  const tapPoint = await mobileFrame.evaluate(() => {
+    const targetElement = [...document.querySelectorAll(".ProseMirror p")].find(
+      (element) => element.textContent === "Touch this paragraph",
+    );
+    if (!(targetElement instanceof HTMLElement)) {
+      throw new Error("touch target paragraph is missing");
+    }
+    targetElement.scrollIntoView({ block: "center" });
+    const rect = targetElement.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    };
+  });
+  const iframeBox = await iframe.boundingBox();
+  assert(iframeBox, "mobile editor iframe has no layout box");
+  await mobilePage.touchscreen.tap(
+    iframeBox.x + tapPoint.x,
+    iframeBox.y + tapPoint.y,
+  );
+  await new Promise((resolveWait) => setTimeout(resolveWait, 500));
+  const touchState = await mobileFrame.evaluate(() => ({
+    active: document.activeElement?.className ?? "",
+    selection: window.__notaDemoView?.state.selection.from ?? -1,
+    paragraphs: (() => {
+      const paragraphs = [];
+      window.__notaDemoView?.state.doc.descendants((node, position) => {
+        if (node.isTextblock) {
+          paragraphs.push({ position, text: node.textContent });
+        }
+        return true;
+      });
+      return paragraphs;
+    })(),
+    strong: [...document.querySelectorAll(".ProseMirror strong")].map(
+      (item) => item.textContent,
+    ),
+    text: document.querySelector(".ProseMirror")?.textContent ?? "",
+  }));
+  assert(
+    touchState.strong.includes("1"),
+    `touch tap did not promote **1**: ${JSON.stringify({ tapPoint, iframeBox, touchState })}`,
+  );
+  await mobilePage.close();
 
   await page.goto(`${base}zh-CN.html`, { waitUntil: "domcontentloaded" });
   assert((await page.title()).includes("Nota"), "Chinese landing page did not load");
@@ -164,7 +279,9 @@ try {
     "Chinese live editor did not load",
   );
 
-  console.log("Website E2E: landing pages, live editor, Markdown bold and HTML completion passed");
+  console.log(
+    "Website E2E: landing pages, live editor, Markdown bold, touch promotion and HTML completion passed",
+  );
 } finally {
   await browser.close();
   await new Promise((resolveClose) => server.close(resolveClose));
