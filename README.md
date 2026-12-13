@@ -32,17 +32,6 @@ Theme files are copied into `themes/` so the deployed site does not depend on a
 CDN cache catching up with the theme repository. Interface posters and the
 GNOME-style illustration scenes live in `assets/`.
 
-The live editor is generated from the main Nota repository:
-
-```sh
-cd ../Nota-fresh
-npm run build:web-demo
-```
-
-Copy `web-demo/dist/` into `assets/demo/` and redeploy the site. Keep the
-generated editor assets together; lazy chunks are loaded relative to
-`assets/demo/`.
-
 The bundled document themes include Adwaita, Minimal, LaTeX, CDE-inspired,
 CDE Solaris, Vellum and IBM Documentation. CDE Solaris uses the Solaris 10
 Crimson palette while retaining CDE's square, bitmap-typeset controls. IBM

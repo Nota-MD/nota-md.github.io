@@ -211,59 +211,6 @@ img {
   line-height: 1.34;
 }
 
-.document-window {
-  position: relative;
-  width: min(var(--reading), calc(100% - 56px));
-  margin-inline: auto;
-  padding: 30px 34px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background:
-    linear-gradient(transparent 31px, color-mix(in srgb, var(--line) 40%, transparent) 32px) 0 0 / 100% 32px,
-    var(--card);
-  text-align: left;
-  box-shadow: 0 24px 80px rgb(0 0 0 / 10%);
-}
-
-.document-window::before {
-  position: absolute;
-  top: 11px;
-  left: 14px;
-  color: var(--muted);
-  content: attr(data-label);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
-
-.demo-window {
-  padding: 30px 18px 16px;
-  overflow: hidden;
-}
-
-.demo-window iframe {
-  width: 100%;
-  height: 390px;
-  border: 0;
-  background: transparent;
-}
-
-.demo-note {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font: 13px/1.55 var(--mono);
-  text-align: left;
-}
-
-@media (max-width: 640px) {
-  .demo-window {
-    padding-inline: 10px;
-  }
-
-  .demo-window iframe {
-    height: 460px;
-  }
-}
-
 .markdown-demo {
   margin-top: 13px;
   font: 19px/1.75 var(--mono);
@@ -301,10 +248,6 @@ img {
 .markdown-demo .mark {
   display: none;
   color: var(--accent);
-}
-
-.document-window.show-source .mark {
-  display: inline;
 }
 
 .demo-actions {
@@ -661,11 +604,6 @@ footer {
 
   .hero .tagline {
     margin-bottom: 38px;
-  }
-
-  .document-window {
-    width: calc(100% - 40px);
-    padding: 32px 22px 24px;
   }
 
   .markdown-demo {
