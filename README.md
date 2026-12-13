@@ -2,10 +2,10 @@
 
 Static website for [Nota](https://github.com/Nota-MD/Nota).
 
-The site uses a deliberately small stack: semantic HTML, one stylesheet and one
-short script for the typing and theme previews. The homepage is intentionally
-editorial and restrained; the complete interface and document theme previews
-load the CSS packages from `Nota-themes` directly.
+The site uses semantic HTML, one landing-page stylesheet and a generated editor
+bundle. The homepage embeds the same `createEditor` frontend used by the Nota
+desktop application; its Tauri IPC layer is replaced by a browser adapter.
+Interface and document theme previews load CSS packages from `Nota-themes`.
 
 ## Local preview
 
@@ -31,6 +31,17 @@ Keep navigation, release links and previews synchronized between both pages.
 Theme files are copied into `themes/` so the deployed site does not depend on a
 CDN cache catching up with the theme repository. Interface posters and the
 GNOME-style illustration scenes live in `assets/`.
+
+The live editor is generated from the main Nota repository:
+
+```sh
+cd ../Nota-fresh
+npm run build:web-demo
+```
+
+Copy `web-demo/dist/` into `assets/demo/` and redeploy the site. Keep the
+generated editor assets together; lazy chunks are loaded relative to
+`assets/demo/`.
 
 The bundled document themes include Adwaita, Minimal, LaTeX, CDE-inspired,
 CDE Solaris, Vellum and IBM Documentation. CDE Solaris uses the Solaris 10
