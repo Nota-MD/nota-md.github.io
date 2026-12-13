@@ -120,6 +120,13 @@ try {
   assert((await page.title()).includes("Nota"), "English landing page did not load");
 
   let frame = await editorFrame(page);
+  await frame.waitForSelector(".ProseMirror .katex");
+  const mathState = await frame.evaluate(() => ({
+    inline: document.querySelectorAll(".ProseMirror .nota-math-inline .katex").length,
+    block: document.querySelectorAll(".ProseMirror .nota-math-block .katex").length,
+  }));
+  assert(mathState.inline >= 1, "inline math did not render");
+  assert(mathState.block >= 1, "display math did not render");
   let prose = await frame.$(".ProseMirror");
   assert(prose, "English live editor root is missing");
   await prose.click();
