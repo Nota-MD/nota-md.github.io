@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nota：本地优先的 Markdown 编辑器</title>
-  <meta name="description" content="面向 Linux 与 Windows 的本地优先、所见即所得 Markdown 编辑器。普通文件、无需账号，支持导入 Typora、GTK 与 KDE 主题。">
+  <meta name="description" content="面向 Linux、Windows 与 macOS 预览构建的本地优先、所见即所得 Markdown 编辑器。使用普通文件与外部主题包，无需账号。">
   <meta property="og:title" content="Nota：本地优先的 Markdown 编辑器">
-  <meta property="og:description" content="让双手留在键盘上，让格式退到文字后面。">
+  <meta property="og:description" content="使用同一份源文档与渲染文档模型的本地优先 WYSIWYG Markdown 编辑器。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/illustrations/carbon-hero.png">
   <meta name="color-scheme" content="light dark">
@@ -43,37 +43,30 @@
   <main>
     <header class="hero wrap">
       <h1>Nota</h1>
-      <p class="tagline">让双手留在键盘上，让格式退到文字后面。</p>
+      <p class="tagline">面向 Linux、Windows 与 macOS 预览构建的本地优先 WYSIWYG Markdown 编辑器。</p>
 
-      <div class="document-window" id="document-window">
-        <div class="markdown-demo" id="markdown-demo">
-          <p><span class="mark" aria-hidden="true"># </span>田野笔记</p>
-          <p>格式是<strong><span class="mark" aria-hidden="true">**</span>写作本身的一部分<span class="mark" aria-hidden="true">**</span></strong>。它在输入时逐渐成形，随后退回安静的页面。</p>
-          <blockquote><p><span class="mark" aria-hidden="true">&gt; </span>源码标记只在光标所在的位置出现。</p></blockquote>
-          <p>也可以直接从终端打开文件：<code>nota notes.md</code></p>
-        </div>
-      </div>
-
-      <div class="demo-actions">
-        <button class="text-button" id="source-toggle" type="button" aria-pressed="false" data-show-label="显示 Markdown 源码" data-hide-label="隐藏 Markdown 源码">显示 Markdown 源码</button>
+      <div class="document-window demo-window" id="document-window" data-label="live-editor.md">
+        <iframe src="assets/demo/index.html" title="Nota 实时编辑演示" loading="eager"></iframe>
+        <p class="demo-note">实时编辑器。此框架使用与桌面应用相同的 Milkdown 与 ProseMirror 输入规则，仅将平台文件访问替换为浏览器适配层。</p>
       </div>
 
       <div class="download-block" id="download">
         <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">下载 Nota</a>
-        <p class="availability">支持 <a href="https://github.com/Nota-MD/Nota/releases/latest">Debian</a>、<a href="https://github.com/Nota-MD/Nota/releases/latest">RPM</a>、<a href="https://github.com/Nota-MD/Nota/releases/latest">AppImage</a> 与 <a href="https://github.com/Nota-MD/Nota/releases/latest">Windows</a></p>
+        <p class="availability">提供 Debian、RPM、AppImage、Windows 与 macOS 预览构建。不稳定 RC 构建会单独标记。</p>
       </div>
     </header>
 
     <section class="section wrap" aria-label="为什么选择 Nota">
       <div class="duo">
-        <p><strong>没有账号、数据库或同步服务。</strong>Nota 打开一个文件，然后退到一旁。你的笔记就是文件夹里的普通 Markdown 文件。</p>
-        <p><strong>专注段落，不看工具栏。</strong>标题、强调、引用和代码随输入自然成形。更少按钮，也更少选择。</p>
+        <p><strong>存储模型。</strong>文档保持为普通 Markdown 文件。Nota 不提供账号系统、数据库、专有容器或内置同步服务。</p>
+        <p><strong>输入模型。</strong>源码与渲染结果来自同一棵文档树。定界符在光标范围内显示，离开行内范围后隐藏。</p>
       </div>
     </section>
 
     <section class="section wrap" id="themes">
       <p class="eyebrow">主题</p>
-      <h2 class="section-title">同样的文字，不同的纸面。</h2>
+      <h2 class="section-title">界面主题与文档主题相互独立。</h2>
+      <p class="section-lead">文档主题是 CSS 包。可导入 Typora、GTK 与 KDE 主题，导入过程不会改写源主题包。</p>
       <fieldset class="theme-switcher" id="theme-tabs" aria-label="文档主题">
         <input type="radio" name="document-theme" id="document-theme-adwaita" checked>
         <input type="radio" name="document-theme" id="document-theme-minimal-dark">
@@ -97,28 +90,28 @@
 
     <section class="section wrap" id="editing">
       <p class="eyebrow">编辑</p>
-      <h2 class="section-title">只在需要时看见结构。</h2>
-      <p class="section-lead">把光标移进一段文字，它的 Markdown 标记就会出现；移开之后，它们重新淡出。</p>
+      <h2 class="section-title">源码与渲染状态描述同一份文档。</h2>
+      <p class="section-lead">Markdown 源码始终是权威内容。格式在原位渲染，源码定界符只在当前光标范围显示。</p>
       <figure class="screenshot">
         <img loading="lazy" src="assets/nota-editing-demo.gif" alt="在 Nota 中逐字输入 Markdown：标题、粗体、链接和列表随输入即时排版">
       </figure>
       <div class="duo">
-        <p><strong>键盘优先。</strong>为写作常用的操作提供快捷键，而不是堆满界面的按钮。</p>
-        <p><strong>原生速度。</strong>独立的桌面窗口直接读写文件，不必等待一个浏览器标签页。</p>
+        <p><strong>命令层。</strong>菜单项与快捷键调用编辑器事务；格式工具条属于可选界面。</p>
+        <p><strong>运行时边界。</strong>Rust 负责原生窗口、文件 IO、打印与平台对话框；输入热路径运行在 WebView 中。</p>
       </div>
     </section>
 
     <section class="section wrap">
-      <h2 class="section-title">亲手打开，比描述更直观。</h2>
-      <p class="section-lead">打开一个文件，然后开始写。</p>
+      <h2 class="section-title">在浏览器中测试同一套编辑器引擎。</h2>
+      <p class="section-lead">演示使用桌面版输入规则。文件与操作系统集成仍仅由桌面版提供。</p>
       <div class="hero-art"><img loading="lazy" src="assets/illustrations/carbon-desktop.svg" alt="Nota 桌面工作区"></div>
       <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">下载 Nota</a>
     </section>
 
     <section class="section wrap" id="files">
       <p class="eyebrow">100% 普通 MARKDOWN</p>
-      <h2 class="section-title">笔记就是文件。</h2>
-      <p class="section-lead">Nota 不会把它们包进任何专有格式。你随时可以使用其他工具。</p>
+      <h2 class="section-title">文件本身就是存储格式。</h2>
+      <p class="section-lead">Nota 不会把文档封装进专有格式。工作区文件夹可脱离 Nota 被复制、索引与版本控制。</p>
       <pre class="file-tree">notes/
 ├── field-notes.md
 ├── ideas/
@@ -126,15 +119,15 @@
 └── assets/
     └── diagram.png</pre>
       <div class="duo">
-        <p><strong>可携带。</strong>用你已经信任的工具复制、同步和备份。</p>
-        <p><strong>开放。</strong>阅读源码、从源码构建、提交 issue。项目一直在 GitHub 上。</p>
+        <p><strong>可迁移性。</strong>备份、同步与版本控制可直接作用于 Markdown 文件。</p>
+        <p><strong>可审计性。</strong>宿主与编辑器均为公开代码。构建、问题报告与发行说明位于 GitHub 仓库。</p>
       </div>
     </section>
 
     <section class="section wrap">
       <p class="eyebrow">公共关系</p>
-      <h2 class="section-title">不只是版本记录。</h2>
-      <p class="section-lead">Nota 背后的原则、软件中的取舍，以及开发过程中值得留下的故事。</p>
+      <h2 class="section-title">设计说明与实现记录。</h2>
+      <p class="section-lead">此栏目记录产品约束、工程决策，以及特定功能背后的历史上下文。</p>
       <div class="button-row">
         <a class="button" href="https://nota-md.github.io/Nota-public-relations/Philosophy/">软件哲学</a>
         <a class="button button-alt" href="https://nota-md.github.io/Nota-public-relations/Stories/">开发故事</a>
@@ -142,8 +135,8 @@
     </section>
 
     <section class="section wrap">
-      <h2 class="section-title">把它当作自己的地方。</h2>
-      <p class="section-lead">下载 Nota，打开文件，写下下一段。</p>
+      <h2 class="section-title">安装 Nota 并打开 Markdown 文件。</h2>
+      <p class="section-lead">编辑器将直接打开本地文档，不要求账号或导入步骤。</p>
       <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">下载 Nota</a>
       <p class="availability"><a href="docs/">阅读文档</a></p>
     </section>

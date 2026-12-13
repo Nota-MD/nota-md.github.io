@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nota: The Local-First Markdown Editor</title>
-  <meta name="description" content="A local-first WYSIWYG Markdown editor for Linux and Windows. Plain files. Typora, GTK and KDE theme import. No account.">
+  <title>Nota: local-first Markdown editor</title>
+  <meta name="description" content="A local-first WYSIWYG Markdown editor for Linux, Windows and macOS preview builds. Plain files, external theme packages and no account.">
   <meta property="og:title" content="Nota: The Local-First Markdown Editor">
-  <meta property="og:description" content="Keep your hands on the keys and the format out of the way.">
+  <meta property="og:description" content="A local-first WYSIWYG Markdown editor with a shared source and rendered document model.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/illustrations/carbon-hero.png">
   <meta name="color-scheme" content="light dark">
@@ -43,37 +43,30 @@
   <main>
     <header class="hero wrap">
       <h1>Nota</h1>
-      <p class="tagline">Keep your hands on the keys and the format out of the way.</p>
+      <p class="tagline">A local-first WYSIWYG Markdown editor for Linux, Windows and macOS previews.</p>
 
-      <div class="document-window" id="document-window">
-        <div class="markdown-demo" id="markdown-demo">
-          <p><span class="mark" aria-hidden="true"># </span>Field notes</p>
-          <p>Formatting is <strong><span class="mark" aria-hidden="true">**</span>part of the writing<span class="mark" aria-hidden="true">**</span></strong>. It takes shape while you type, then recedes into a calm page.</p>
-          <blockquote><p><span class="mark" aria-hidden="true">&gt; </span>Source marks appear only where the caret is.</p></blockquote>
-          <p>Open any file from the terminal: <code>nota notes.md</code></p>
-        </div>
-      </div>
-
-      <div class="demo-actions">
-        <button class="text-button" id="source-toggle" type="button" aria-pressed="false" data-show-label="Show Markdown source" data-hide-label="Hide Markdown source">Show Markdown source</button>
+      <div class="document-window demo-window" id="document-window" data-label="live-editor.md">
+        <iframe src="assets/demo/index.html" title="Live Nota editor demo" loading="eager"></iframe>
+        <p class="demo-note">Live editor. This frame runs the same Milkdown and ProseMirror input rules as the desktop application; only platform file access is replaced by a browser adapter.</p>
       </div>
 
       <div class="download-block" id="download">
         <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">Download Nota</a>
-        <p class="availability">Available for <a href="https://github.com/Nota-MD/Nota/releases/latest">Debian</a>, <a href="https://github.com/Nota-MD/Nota/releases/latest">RPM</a>, <a href="https://github.com/Nota-MD/Nota/releases/latest">AppImage</a> and <a href="https://github.com/Nota-MD/Nota/releases/latest">Windows</a></p>
+        <p class="availability">Packages are published for Debian, RPM, AppImage, Windows and macOS preview builds. Unstable RC builds are marked separately.</p>
       </div>
     </header>
 
     <section class="section wrap" aria-label="Why Nota">
       <div class="duo">
-        <p><strong>No account, no database, no sync service.</strong> Nota opens a file and gets out of your way. Your notes are Markdown files in folders you already have.</p>
-        <p><strong>Focus on the paragraph, not the toolbar.</strong> Headings, emphasis, quotes and code take shape as you type. Fewer buttons, fewer decisions.</p>
+        <p><strong>Storage model.</strong> Documents remain ordinary Markdown files. Nota has no account system, database, proprietary container or bundled sync service.</p>
+        <p><strong>Input model.</strong> Source and rendered output come from one document tree. Delimiters are exposed at the caret and hidden after it leaves the inline range.</p>
       </div>
     </section>
 
     <section class="section wrap" id="themes">
       <p class="eyebrow">THEMES</p>
-      <h2 class="section-title">Same words. Different page.</h2>
+      <h2 class="section-title">Interface and document themes are independent.</h2>
+      <p class="section-lead">Document themes are CSS packages. Typora, GTK and KDE themes can be imported without modifying the source package.</p>
       <fieldset class="theme-switcher" id="theme-tabs" aria-label="Document theme">
         <input type="radio" name="document-theme" id="document-theme-adwaita" checked>
         <input type="radio" name="document-theme" id="document-theme-minimal-dark">
@@ -97,28 +90,28 @@
 
     <section class="section wrap" id="editing">
       <p class="eyebrow">EDITING</p>
-      <h2 class="section-title">See structure only when you need it.</h2>
-      <p class="section-lead">Move the caret into a word and its Markdown marks appear. Move out and they fade back.</p>
+      <h2 class="section-title">Source and rendered state describe the same document.</h2>
+      <p class="section-lead">The Markdown source remains authoritative. Formatting is rendered in place, while source delimiters appear only at the active caret range.</p>
       <figure class="screenshot">
         <img loading="lazy" src="assets/nota-editing-demo.gif" alt="Typing Markdown in Nota: a heading, bold text, a link and a list render while typing">
       </figure>
       <div class="duo">
-        <p><strong>Keyboard first.</strong> Shortcuts for the things writers do, without a busy interface.</p>
-        <p><strong>Native speed.</strong> A desktop window with direct file access, not a browser tab you wait for.</p>
+        <p><strong>Command layer.</strong> Menu items and shortcuts invoke editor transactions; the formatting toolbar is optional.</p>
+        <p><strong>Runtime boundary.</strong> Rust handles native windows, file IO, printing and platform dialogs. The editor input path runs in the WebView.</p>
       </div>
     </section>
 
     <section class="section wrap">
-      <h2 class="section-title">Easier to try than to describe.</h2>
-      <p class="section-lead">Open a file and start typing.</p>
+      <h2 class="section-title">Test the same editor engine in the browser.</h2>
+      <p class="section-lead">The demo uses the desktop input rules. File and OS integration remain desktop-only.</p>
       <div class="hero-art"><img loading="lazy" src="assets/illustrations/carbon-desktop.svg" alt="Nota desktop workspace"></div>
       <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">Download Nota</a>
     </section>
 
     <section class="section wrap" id="files">
       <p class="eyebrow">100% PLAIN MARKDOWN</p>
-      <h2 class="section-title">Your notes are just files.</h2>
-      <p class="section-lead">Nota never wraps them in anything. Use any other tool, any time.</p>
+      <h2 class="section-title">The file is the storage format.</h2>
+      <p class="section-lead">Nota does not wrap documents in a proprietary container. Workspace folders can be copied, indexed and versioned without Nota.</p>
       <pre class="file-tree">notes/
 ├── field-notes.md
 ├── ideas/
@@ -126,15 +119,15 @@
 └── assets/
     └── diagram.png</pre>
       <div class="duo">
-        <p><strong>Portable.</strong> Copy, sync and back up with the tools you already trust.</p>
-        <p><strong>Open.</strong> Read the code, build from source, file an issue. The project lives on GitHub.</p>
+        <p><strong>Portability.</strong> Backups, synchronization and version control can operate directly on the Markdown files.</p>
+        <p><strong>Auditability.</strong> The host and editor are public. Builds, issue reports and release notes are available in the GitHub repositories.</p>
       </div>
     </section>
 
     <section class="section wrap">
       <p class="eyebrow">PUBLIC RELATIONS</p>
-      <h2 class="section-title">More than a changelog.</h2>
-      <p class="section-lead">The principles behind Nota, the decisions inside it, and the stories around building it.</p>
+      <h2 class="section-title">Design notes and implementation records.</h2>
+      <p class="section-lead">This section documents product constraints, engineering decisions and the historical context behind specific features.</p>
       <div class="button-row">
         <a class="button" href="https://nota-md.github.io/Nota-public-relations/Philosophy/">Software philosophy</a>
         <a class="button button-alt" href="https://nota-md.github.io/Nota-public-relations/Stories/">Development stories</a>
@@ -142,8 +135,8 @@
     </section>
 
     <section class="section wrap">
-      <h2 class="section-title">Make yourself at home.</h2>
-      <p class="section-lead">Download Nota, open a file, write the next paragraph.</p>
+      <h2 class="section-title">Install Nota and open a Markdown file.</h2>
+      <p class="section-lead">The editor opens directly into the local document. No account or import step is required.</p>
       <a class="button" href="https://github.com/Nota-MD/Nota/releases/latest">Download Nota</a>
       <p class="availability"><a href="docs/">Read the documentation</a></p>
     </section>

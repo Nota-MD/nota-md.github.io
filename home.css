@@ -230,9 +230,38 @@ img {
   top: 11px;
   left: 14px;
   color: var(--muted);
-  content: "notes.md";
+  content: attr(data-label);
   font-size: 11px;
   letter-spacing: 0.04em;
+}
+
+.demo-window {
+  padding: 30px 18px 16px;
+  overflow: hidden;
+}
+
+.demo-window iframe {
+  width: 100%;
+  height: 390px;
+  border: 0;
+  background: transparent;
+}
+
+.demo-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font: 13px/1.55 var(--mono);
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .demo-window {
+    padding-inline: 10px;
+  }
+
+  .demo-window iframe {
+    height: 460px;
+  }
 }
 
 .markdown-demo {
