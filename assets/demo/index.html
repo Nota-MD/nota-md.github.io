@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-ui-style="adwaita" data-ui-mode="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Nota Core live demo</title>
+    <script type="module" crossorigin src="./chunks/main-luXPR-De.js"></script>
+    <link rel="stylesheet" crossorigin href="./nota-demo-Cv5715Hq.css">
+  </head>
+  <body>
+    <div class="demo-shell">
+      <header class="demo-bar">
+        <span class="demo-brand">Nota</span>
+        <span class="demo-version" id="nota-demo-version">Nota Core</span>
+        <div class="demo-toolbar" role="toolbar" aria-label="Editor commands">
+          <label class="demo-setting" for="nota-demo-theme">
+            <span class="demo-setting-label">Theme</span>
+            <select class="demo-select" id="nota-demo-theme" aria-label="Editor theme">
+              <option value="auto">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <span class="demo-toolbar-sep" aria-hidden="true"></span>
+          <button class="demo-button" type="button" data-command="bold">Bold</button>
+          <button class="demo-button" type="button" data-command="italic">Italic</button>
+          <button class="demo-button" type="button" data-command="codeBlock">Code block</button>
+          <button class="demo-button" type="button" data-command="mathBlock">Math block</button>
+          <button class="demo-button" type="button" data-action="reset">Reset</button>
+        </div>
+      </header>
+      <main class="editor-pane demo-editor-pane">
+        <div class="editor-mount" id="nota-demo-editor"></div>
+      </main>
+      <div class="demo-status" id="nota-demo-status" role="status">Preparing the editor...</div>
+    </div>
+    <textarea id="nota-demo-markdown" hidden># Field notes
+
+Formatting is **part of the writing**. It takes shape while you type, then recedes into the page.
+
+> Try editing this document. The live editor is powered by `@nota-md/core`.
+
+- Plain Markdown remains the source of truth
+- Type a shortcut such as `**bold**` or a math expression
+- Use the toolbar to run editor commands
+
+Inline math is $E = mc^2$.
+
+```js
+const nota = "local-first";
+```
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}
+$$
+</textarea>
+  </body>
+</html>

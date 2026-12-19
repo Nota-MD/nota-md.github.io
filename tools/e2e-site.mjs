@@ -73,6 +73,19 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+async function editorFrame(page, pathPart) {
+  const deadline = Date.now() + 30_000;
+  for (;;) {
+    const frame = page.frames().find((item) => item.url().includes(pathPart));
+    if (frame) {
+      await frame.waitForSelector(".ProseMirror", { timeout: 20_000 });
+      return frame;
+    }
+    if (Date.now() > deadline) throw new Error("live editor iframe did not load");
+    await new Promise((resolveWait) => setTimeout(resolveWait, 50));
+  }
+}
+
 const server = await serve();
 const browser = await puppeteer.launch({
   executablePath: chromeExecutable(),
@@ -87,24 +100,75 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
 
-  for (const [path, expectedTitle, forbiddenText] of [
-    ["", "Nota", "Live editor."],
-    ["zh-CN.html", "Nota", "实时编辑器"],
+  for (const [path, expectedTitle, framePath, expectedLanguage, deepLink, deepLabel] of [
+    ["", "Nota", "assets/demo/index.html", "en", "assets/demo/index.html", "Open full demo"],
+    ["zh-CN.html", "Nota", "assets/demo/zh-CN.html", "zh-CN", "assets/demo/index.html", "深度体验"],
   ]) {
     await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
     assert((await page.title()).includes(expectedTitle), `${path || "/"} title is missing`);
     assert(
-      (await page.$$('iframe[src*="assets/demo"]')).length === 0,
-      `${path || "/"} still embeds the removed live editor`,
-    );
-    assert(
-      !(await page.evaluate(() => document.body.textContent ?? "")).includes(forbiddenText),
-      `${path || "/"} still advertises the removed browser editor`,
+      (await page.$$(`iframe[src="${framePath}"]`)).length === 1,
+      `${path || "/"} is missing the live editor iframe`,
     );
     assert(
       await page.$('a[href="https://github.com/Nota-MD/Nota/releases/latest"]'),
       `${path || "/"} lost its release download`,
     );
+    const deepEntry = await page.$eval(".demo-deep-link", (link) => ({
+      href: link.getAttribute("href"),
+      text: link.textContent?.trim() ?? "",
+    }));
+    assert(deepEntry.href === deepLink, `${path || "/"} deep demo link is wrong`);
+    assert(deepEntry.text === deepLabel, `${path || "/"} deep demo label is wrong`);
+
+    const frame = await editorFrame(page, framePath);
+    await frame.waitForSelector(".ProseMirror mjx-container", { timeout: 20_000 });
+    const state = await frame.evaluate(() => ({
+      coreVersion: window.__notaDemoCore?.version ?? "",
+      language: document.documentElement.lang,
+      strong: document.querySelectorAll(".ProseMirror strong").length,
+      tauriGlobals: ["__TAURI__", "__TAURI_INTERNALS__", "__TAURI_METADATA__"].filter(
+        (key) => key in window,
+      ),
+    }));
+    assert(
+      state.coreVersion && state.coreVersion !== "development",
+      `${path || "/"} live demo is not running @nota-md/core`,
+    );
+    assert(state.language === expectedLanguage, `${path || "/"} demo language is wrong`);
+    assert(state.strong >= 1, `${path || "/"} demo did not render bold Markdown`);
+    assert(
+      state.tauriGlobals.length === 0,
+      `${path || "/"} demo still depends on Tauri globals`,
+    );
+    assert(
+      await frame.$eval("#nota-demo-theme", (select) => Boolean(select)),
+      `${path || "/"} demo theme setting is missing`,
+    );
+    await frame.select("#nota-demo-theme", "dark");
+    assert(
+      await frame.evaluate(() => document.documentElement.dataset.uiMode === "dark"),
+      `${path || "/"} demo theme setting did not switch to dark mode`,
+    );
+    await frame.select("#nota-demo-theme", "light");
+    assert(
+      await frame.evaluate(() => document.documentElement.dataset.uiMode === "light"),
+      `${path || "/"} demo theme setting did not switch to light mode`,
+    );
+
+    await frame.evaluate(() => {
+      const core = window.__notaDemoCore;
+      if (!core) throw new Error("Nota Core demo handle is missing");
+      core.editor.setMarkdown("# Browser probe\n\n**core**");
+    });
+    await frame.waitForFunction(
+      () => document.querySelector(".ProseMirror strong")?.textContent === "core",
+      { timeout: 10_000 },
+    );
+    const markdown = await frame.evaluate(
+      () => window.__notaDemoCore?.editor.getMarkdown() ?? "",
+    );
+    assert(markdown.includes("**core**"), `${path || "/"} demo did not keep Markdown`);
   }
 
   for (const path of ["doc-theme.html", "ui-theme.html"]) {
@@ -112,7 +176,9 @@ try {
     assert(response?.status() === 200, `${path} did not load`);
   }
 
-  console.log("Website E2E: English/Chinese landing pages load without the removed live editor");
+  console.log(
+    "Website E2E: English/Chinese landing pages and the @nota-md/core live demo passed",
+  );
 } finally {
   await browser.close();
   await new Promise((resolveClose) => server.close(resolveClose));

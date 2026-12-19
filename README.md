@@ -3,8 +3,10 @@
 Static website for [Nota](https://github.com/Nota-MD/Nota).
 
 The site uses semantic HTML, one landing-page stylesheet and a generated editor
-bundle. The homepage embeds the same `createEditor` frontend used by the Nota
-desktop application; its Tauri IPC layer is replaced by a browser adapter.
+bundle. The live demo embeds `@nota-md/core`, the host-neutral editor package
+used by Nota; its host adapter replaces file and operating-system APIs.
+It includes a compact System / Light / Dark theme selector and links to the
+standalone demo at `assets/demo/index.html`.
 Interface and document theme previews load CSS packages from `Nota-themes`.
 
 ## Local preview
@@ -14,6 +16,22 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000/>.
+
+## Rebuild the live demo
+
+The generated demo assets under `assets/demo/` are built from the sibling Nota
+checkout. Build the core package first, then run the website builder:
+
+```sh
+cd ../Nota-win-latex
+npm run build:core
+cd ../nota-md.github.io
+npm run build:demo
+```
+
+`NOTA_CORE_DIR` may point at another built `packages/nota-core` directory.
+`VITE_BIN` may point at a specific Vite executable when the sibling Nota
+checkout is not at `../Nota-win-latex`.
 
 ## Languages
 

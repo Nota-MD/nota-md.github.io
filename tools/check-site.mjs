@@ -57,6 +57,10 @@ for (const page of pages) {
     console.error(`${page}: public-relations category links are incomplete`);
     failed = true;
   }
+  if (!html.includes('class="demo-deep-link"')) {
+    console.error(`${page}: live demo has no full-screen entry`);
+    failed = true;
+  }
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const target = match[1].replaceAll("&amp;", "&").split(/[?#]/)[0];
     if (
@@ -85,11 +89,28 @@ for (const id of documentThemes) {
 requireFile("assets/interface-themes-light.png", "light interface gallery");
 requireFile("assets/interface-themes-dark.png", "dark interface gallery");
 requireFile("assets/document-themes.png", "document theme gallery");
+requireFile("assets/demo/index.html", "English live editor demo");
+requireFile("assets/demo/zh-CN.html", "Chinese live editor demo");
+for (const demoPage of ["assets/demo/index.html", "assets/demo/zh-CN.html"]) {
+  const demoHtml = fs.readFileSync(path.join(root, demoPage), "utf8");
+  if (!demoHtml.includes('id="nota-demo-theme"')) {
+    console.error(`${demoPage}: live demo has no theme setting`);
+    failed = true;
+  }
+}
 requireFile("home.css", "landing page design");
 requireFile("home.js", "landing page interactions");
 const homeCss = fs.readFileSync(path.join(root, "home.css"), "utf8");
 if (!homeCss.includes(":checked ~ .theme-stage")) {
   console.error("home.css: document theme radios do not control the preview images");
+  failed = true;
+}
+if (!homeCss.includes(".demo-window")) {
+  console.error("home.css: live editor iframe has no layout");
+  failed = true;
+}
+if (!homeCss.includes(".demo-deep-link")) {
+  console.error("home.css: live demo entry has no layout");
   failed = true;
 }
 requireFile("ibm-carbon.css", "IBM Carbon site layer");

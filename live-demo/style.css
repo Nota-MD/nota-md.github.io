@@ -1,0 +1,179 @@
+:root {
+  --editor-font-size: 16px;
+  --ui-font-size: 13px;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-ui: "IBM Plex Mono", "IBM Plex Sans SC", system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--doc-fg);
+}
+
+.demo-shell {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--doc-bg);
+}
+
+.demo-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+  color: var(--fg-muted);
+  font: 12px/1.4 var(--font-mono);
+}
+
+.demo-brand {
+  color: var(--fg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.demo-version {
+  color: var(--fg-faint);
+  white-space: nowrap;
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.demo-setting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-faint);
+}
+
+.demo-setting-label {
+  white-space: nowrap;
+}
+
+.demo-select {
+  height: 24px;
+  padding: 0 22px 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 5px);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo-select:hover,
+.demo-select:focus-visible {
+  border-color: var(--border-strong);
+}
+
+.demo-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.demo-toolbar-sep {
+  width: 1px;
+  height: 16px;
+  margin-inline: 2px;
+  background: var(--border);
+}
+
+.demo-button {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 5px);
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.demo-button:hover,
+.demo-button:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+.demo-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.demo-editor-pane {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--doc-bg);
+}
+
+.demo-editor-pane .editor-mount {
+  min-height: 100%;
+}
+
+.demo-editor-pane .milkdown {
+  min-height: 100%;
+  padding-inline: 28px;
+}
+
+.demo-editor-pane .ProseMirror {
+  max-width: none;
+  padding: 22px 0 44px;
+}
+
+.demo-status {
+  position: absolute;
+  inset: 40px 0 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--doc-bg);
+  color: var(--fg-muted);
+  font: 13px/1.5 var(--font-mono);
+  text-align: center;
+}
+
+.demo-status[hidden] {
+  display: none;
+}
+
+.demo-status[data-state="error"] {
+  color: var(--danger);
+}
+
+@media (max-width: 620px) {
+  .demo-bar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .demo-toolbar {
+    width: 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .demo-editor-pane .milkdown {
+    padding-inline: 18px;
+  }
+}
