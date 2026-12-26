@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, normalize, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -6,6 +6,9 @@ import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 
 const root = resolve(process.env.SITE_ROOT ?? ".");
+const websitePackage = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
+const expectedCoreVersion = websitePackage.devDependencies?.["@nota-md/core"] ?? "";
+assert(expectedCoreVersion, "package.json does not pin @nota-md/core");
 const mime = new Map([
   [".css", "text/css; charset=utf-8"],
   [".html", "text/html; charset=utf-8"],
@@ -123,10 +126,12 @@ try {
 
     const frame = await editorFrame(page, framePath);
     await frame.waitForSelector(".ProseMirror mjx-container", { timeout: 20_000 });
+    await frame.waitForSelector(".nota-diagram-preview svg", { timeout: 20_000 });
     const state = await frame.evaluate(() => ({
       coreVersion: window.__notaDemoCore?.version ?? "",
       language: document.documentElement.lang,
       strong: document.querySelectorAll(".ProseMirror strong").length,
+      diagram: document.querySelectorAll(".nota-diagram-preview svg").length,
       tauriGlobals: ["__TAURI__", "__TAURI_INTERNALS__", "__TAURI_METADATA__"].filter(
         (key) => key in window,
       ),
@@ -135,8 +140,13 @@ try {
       state.coreVersion && state.coreVersion !== "development",
       `${path || "/"} live demo is not running @nota-md/core`,
     );
+    assert(
+      state.coreVersion === expectedCoreVersion,
+      `${path || "/"} live demo uses Core ${state.coreVersion}, expected ${expectedCoreVersion}`,
+    );
     assert(state.language === expectedLanguage, `${path || "/"} demo language is wrong`);
     assert(state.strong >= 1, `${path || "/"} demo did not render bold Markdown`);
+    assert(state.diagram >= 1, `${path || "/"} demo did not render Mermaid`);
     assert(
       state.tauriGlobals.length === 0,
       `${path || "/"} demo still depends on Tauri globals`,

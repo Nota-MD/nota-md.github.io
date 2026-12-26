@@ -19,19 +19,16 @@ Then open <http://localhost:8000/>.
 
 ## Rebuild the live demo
 
-The generated demo assets under `assets/demo/` are built from the sibling Nota
-checkout. Build the core package first, then run the website builder:
+The generated demo assets under `assets/demo/` are built from the exact
+`@nota-md/core` version pinned in `package.json`:
 
 ```sh
-cd ../Nota-win-latex
-npm run build:core
-cd ../nota-md.github.io
+npm install
 npm run build:demo
 ```
 
-`NOTA_CORE_DIR` may point at another built `packages/nota-core` directory.
-`VITE_BIN` may point at a specific Vite executable when the sibling Nota
-checkout is not at `../Nota-win-latex`.
+`VITE_BIN` may point at a specific Vite executable. The website build has no
+dependency on a sibling Nota checkout.
 
 ## Languages
 

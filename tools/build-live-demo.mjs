@@ -6,25 +6,16 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const candidateCoreDirectories = [
-  process.env.NOTA_CORE_DIR,
-  resolve(siteRoot, "../Nota-win-latex/packages/nota-core"),
-  resolve(siteRoot, "../Nota/packages/nota-core"),
-].filter(Boolean);
-const coreDirectory = candidateCoreDirectories.find((candidate) =>
-  existsSync(join(candidate, "dist/nota-core.js")),
-);
-
-if (!coreDirectory) {
+const corePackage = join(siteRoot, "node_modules", "@nota-md", "core", "package.json");
+if (!existsSync(corePackage)) {
   console.error(
-    "Nota Core dist was not found. Build ../Nota-win-latex with `npm run build:core` first.",
+    "The @nota-md/core package is not installed. Run `npm install` first.",
   );
   process.exit(1);
 }
 
 const viteCandidates = [
   process.env.VITE_BIN,
-  resolve(siteRoot, "../Nota-win-latex/node_modules/.bin/vite"),
   resolve(siteRoot, "node_modules/.bin/vite"),
 ].filter(Boolean);
 const vite = viteCandidates.find((candidate) => existsSync(candidate));
@@ -39,10 +30,7 @@ const result = spawnSync(
   ["build", "--config", join(siteRoot, "live-demo/vite.config.mjs")],
   {
     cwd: siteRoot,
-    env: {
-      ...process.env,
-      NOTA_CORE_DIR: coreDirectory,
-    },
+    env: process.env,
     stdio: "inherit",
   },
 );
