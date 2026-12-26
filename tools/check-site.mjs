@@ -52,8 +52,8 @@ for (const page of pages) {
       failed = true;
     }
   }
-  if (!html.includes("/Nota-public-relations/Philosophy/") ||
-      !html.includes("/Nota-public-relations/Stories/")) {
+  if (!html.includes("/nota-public-relations/Philosophy/") ||
+      !html.includes("/nota-public-relations/Stories/")) {
     console.error(`${page}: public-relations category links are incomplete`);
     failed = true;
   }

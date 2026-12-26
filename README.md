@@ -37,7 +37,7 @@ dependency on a sibling Nota checkout.
 - `ui-theme.html` — live interface-theme preview
 - `doc-theme.html` — live document-theme preview
 - `theme-converter.html` — compatibility redirect to the independent
-  [Nota Theme Converter](https://nota-md.github.io/Nota-theme-converter/),
+  [Nota Theme Converter](https://nota-md.github.io/nota-theme-converter/),
   which converts Typora, GNOME/GTK and KDE Plasma themes
 - `theme-converter-typora.html` — compatibility redirect to the Typora pipeline
 
