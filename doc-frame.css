@@ -7,13 +7,29 @@ body {
 }
 
 body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   background: var(--doc-bg, #fff);
   color: var(--doc-fg, #222);
 }
 
+.site-notice {
+  flex: none;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--border, #ddd);
+  background: var(--bg-subtle, #f4f4f4);
+  color: var(--fg, #222);
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-align: center;
+  letter-spacing: 0;
+}
+
 .ProseMirror {
   width: min(760px, calc(100% - 96px));
-  min-height: 100vh;
+  min-height: 0;
+  flex: 1 0 auto;
   margin: 0 auto;
   padding: 84px 0 64px;
   font-family: var(--font-doc, Georgia, serif);

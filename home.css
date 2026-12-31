@@ -87,6 +87,23 @@ a {
   color: inherit;
 }
 
+.site-notice {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.site-notice p {
+  width: min(var(--content), calc(100% - 56px));
+  margin: 0 auto;
+  padding: 10px 0;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -634,6 +651,10 @@ footer {
   .wrap,
   .reading {
     width: min(var(--reading), calc(100% - 40px));
+  }
+
+  .site-notice p {
+    width: calc(100% - 40px);
   }
 
   .topbar .wrap {
